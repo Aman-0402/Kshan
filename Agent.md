@@ -58,6 +58,7 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 
 ## Progress
 
+- 2026-12-18: added README.md (what the site is, live link, pages).
 - Built from the Chhapai demo's structure: five pages, shoot planner, booking list to WhatsApp, 3D camera hero, flair effects, CC0 photos.
 
 - Design polish from the design-taste checklist: balanced headings, no scale-from-zero animations, no repeating stripe gradients, a quicker ease-out on scroll reveals, pressed and invalid-field states, and the counted numbers redone as a left-aligned strip in the text colour (they were accent-coloured and unreadable on pale pages for the yellow and lime themes). Swapped the heading font from Fraunces to Outfit, the page from cream to a cool neutral, and the brass gold to an orange tone.
