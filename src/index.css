@@ -1,17 +1,17 @@
 @import "tailwindcss";
 @import "./fx.css";
-@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/outfit";
 @import "@fontsource-variable/dm-sans";
 
 @theme {
   --font-sans: "DM Sans Variable", system-ui, sans-serif;
-  --font-display: "Fraunces Variable", Georgia, serif;
-  --color-page: oklch(97.5% 0.012 80);
-  --color-ink: oklch(21% 0.02 60);
-  --color-muted: oklch(46% 0.03 60);
-  --color-line: oklch(88% 0.02 75);
-  --color-ember: oklch(52% 0.16 40);
-  --color-gold: oklch(80% 0.14 80);
+  --font-display: "Outfit Variable", system-ui, sans-serif;
+  --color-page: oklch(98% 0.004 260);
+  --color-ink: oklch(20% 0.02 265);
+  --color-muted: oklch(46% 0.025 265);
+  --color-line: oklch(89% 0.008 265);
+  --color-ember: oklch(54% 0.19 35);
+  --color-gold: oklch(80% 0.15 60);
 }
 
 html { scroll-behavior: smooth; }
@@ -55,8 +55,8 @@ article:hover .frame, li:hover > a > .frame { animation-duration: 3s; }
 section[id] { scroll-margin-top: 4.5rem; }
 
 .navlink { position: relative; padding: 0.25rem 0; }
-.navlink::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: currentColor; scale: 0 1; transition: scale 0.25s ease; }
-.navlink:hover::after, .navlink[aria-current="page"]::after { scale: 1 1; }
+.navlink::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: currentColor; clip-path: inset(0 100% 0 0); transition: clip-path 0.25s cubic-bezier(0.23, 1, 0.32, 1); }
+.navlink:hover::after, .navlink[aria-current="page"]::after { clip-path: inset(0); }
 
 /* tap-size: links in the header, footer and text need a finger-sized target on phones. */
 @media (max-width: 47.99rem) {

@@ -13,7 +13,7 @@ function burst(x: number, y: number) {
     const a = (i / 14) * Math.PI * 2 + Math.random() * 0.4;
     const d = 40 + Math.random() * 60;
     dot.animate(
-      [{ transform: "translate(-50%,-50%) scale(1)", opacity: 1 }, { transform: `translate(calc(-50% + ${Math.cos(a) * d}px), calc(-50% + ${Math.sin(a) * d}px)) scale(0)`, opacity: 0 }],
+      [{ transform: "translate(-50%,-50%) scale(1)", opacity: 1 }, { transform: `translate(calc(-50% + ${Math.cos(a) * d}px), calc(-50% + ${Math.sin(a) * d}px)) scale(0.3)`, opacity: 0 }],
       { duration: 650 + Math.random() * 250, easing: "cubic-bezier(.2,.7,.2,1)" },
     ).finished.then(() => dot.remove());
   }

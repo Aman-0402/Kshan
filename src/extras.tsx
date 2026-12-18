@@ -11,7 +11,7 @@ export const WORDS = ["Moments", "Portraits", "Weddings", "Family", "Candid", "F
 export const STATS = [
   { label: "Kinds of shoot", to: PLACE.shoots.length },
   { label: "Add-ons to choose from", to: PLACE.addons.length },
-  { label: "Edited photos in a one hour shoot, up to", to: Math.max(...PLACE.shoots.map((s) => s.photosPerHour)) },
+  { label: "Edited photos an hour, up to", to: Math.max(...PLACE.shoots.map((s) => s.photosPerHour)) },
   { label: "Starting at (Rs)", to: Math.min(...PLACE.shoots.map((s) => s.perHour * s.minHours)) },
 ];
 
