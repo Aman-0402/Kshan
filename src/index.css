@@ -1,0 +1,71 @@
+@import "tailwindcss";
+@import "./fx.css";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/dm-sans";
+
+@theme {
+  --font-sans: "DM Sans Variable", system-ui, sans-serif;
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --color-page: oklch(97.5% 0.012 80);
+  --color-ink: oklch(21% 0.02 60);
+  --color-muted: oklch(46% 0.03 60);
+  --color-line: oklch(88% 0.02 75);
+  --color-ember: oklch(52% 0.16 40);
+  --color-gold: oklch(80% 0.14 80);
+}
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; } }
+body { background: var(--color-page); color: var(--color-ink); }
+
+@utility wrap { @apply mx-auto w-full max-w-[1550px] px-4 sm:px-6 lg:px-10 xl:px-14; }
+@utility label { @apply grid gap-1 text-sm font-bold; }
+@utility field { @apply min-h-11 w-full min-w-0 rounded-lg border border-line bg-white px-3 text-base font-normal text-ink; }
+@utility title { @apply font-display text-4xl font-bold md:text-5xl; }
+
+/* A photo frame with corner marks and a soft moving glow, in place of the shoot's pictures. */
+.frame { background: radial-gradient(circle at 30% 30%, var(--b), transparent 60%), linear-gradient(135deg, var(--a), color-mix(in oklab, var(--a) 70%, black));
+  background-size: 160% 160%; animation: glow 10s ease-in-out infinite alternate; }
+.frame::before { content: ""; position: absolute; inset: 1rem; border: 2px solid color-mix(in oklab, var(--b) 80%, transparent);
+  mask: linear-gradient(#000 0 0) top left / 1.6rem 1.6rem no-repeat, linear-gradient(#000 0 0) top right / 1.6rem 1.6rem no-repeat,
+    linear-gradient(#000 0 0) bottom left / 1.6rem 1.6rem no-repeat, linear-gradient(#000 0 0) bottom right / 1.6rem 1.6rem no-repeat; }
+@keyframes glow { to { background-position: 100% 100%; } }
+article:hover .frame, li:hover > a > .frame { animation-duration: 3s; }
+
+/* A soft light that sweeps over the Home hero when there is no 3D camera. */
+.glint { position: absolute; right: 10%; top: 15%; width: 22rem; height: 22rem; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, color-mix(in oklab, var(--color-gold) 60%, transparent), transparent 65%); animation: pulse 5s ease-in-out infinite alternate; }
+@keyframes pulse { from { opacity: 0.4; transform: scale(0.9); } to { opacity: 0.9; transform: scale(1.1); } }
+@media (max-width: 47.99rem) { .glint { width: 12rem; height: 12rem; } }
+
+/* The lens aperture on the planner. --open runs 0 (small) to 1 (wide). */
+.aperture { width: min(100%, 17rem); aspect-ratio: 1; }
+.aperture .blades { transform-origin: 0 0; transform: rotate(calc(var(--open) * 50deg)) scale(calc(1 - var(--open) * 0.3)); transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+@layer components {
+  .btn { display: inline-flex; min-height: 2.75rem; cursor: pointer; align-items: center; justify-content: center; gap: 0.5rem;
+    border-radius: 0.25rem; border: 1.5px solid var(--color-ember); padding: 0 1.2rem; color: var(--color-ember); font-weight: 700; transition: transform 0.2s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-solid { background: var(--color-ember); color: white; }
+}
+
+:focus-visible { outline: 3px solid var(--color-ember); outline-offset: 2px; }
+
+:root { --accent: var(--color-ember); --on-accent: #fff; --surface: #fff; }
+section[id] { scroll-margin-top: 4.5rem; }
+
+.navlink { position: relative; padding: 0.25rem 0; }
+.navlink::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: currentColor; scale: 0 1; transition: scale 0.25s ease; }
+.navlink:hover::after, .navlink[aria-current="page"]::after { scale: 1 1; }
+
+/* tap-size: links in the header, footer and text need a finger-sized target on phones. */
+@media (max-width: 47.99rem) {
+  header > div > a:first-child, header nav a, footer nav a, main a.underline { display: inline-flex; min-height: 2.75rem; align-items: center; }
+  header nav[aria-label="Pages (phone)"] { padding-bottom: 0; gap: 1.25rem; }
+  footer nav { row-gap: 0; }
+}
+
+/* The phone page-link row scrolls sideways; fade its right edge so that is obvious. */
+@media (max-width: 47.99rem) {
+  header nav[aria-label="Pages (phone)"] { mask-image: linear-gradient(90deg, #000 90%, transparent); scrollbar-width: none; }
+}

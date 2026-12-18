@@ -1,0 +1,29 @@
+// Everything to change before showing this demo to a photo studio.
+export const PLACE = {
+  name: "Kshan",
+  tagline: "Photo studio in Bokaro Steel City",
+  // 10-digit mobile without +91. Empty: WhatsApp asks which contact, Call is hidden.
+  phone: "",
+  address: "Sector 4, Bokaro Steel City, Jharkhand 827004",
+  mapQuery: "Sector 4, Bokaro Steel City",
+  hoursText: "Mon to Sat, 10 am to 8 pm. Shoots by appointment.",
+  // Guide prices in rupees. The studio confirms the final price and the date.
+  shoots: [
+    { id: "wedding", name: "Wedding and pre-wedding", text: "The rituals, the family and the quiet moments in between.", perHour: 3500, minHours: 4, maxHours: 10, photosPerHour: 25, colors: ["#8c3b2a", "#f2d9a0"] },
+    { id: "portrait", name: "Portraits and fashion", text: "Headshots, profile pictures and portfolio shoots.", perHour: 1200, minHours: 1, maxHours: 4, photosPerHour: 12, colors: ["#2b2622", "#e9b44c"] },
+    { id: "family", name: "Family and kids", text: "Relaxed group photos and playful shots of the little ones.", perHour: 1500, minHours: 1, maxHours: 4, photosPerHour: 15, colors: ["#3d6b5a", "#f5e6c8"] },
+    { id: "product", name: "Product photos", text: "Clean pictures for catalogues, online shops and menus.", perHour: 1500, minHours: 1, maxHours: 6, photosPerHour: 20, colors: ["#3a4a6b", "#e8edf5"] },
+    { id: "events", name: "Birthdays and events", text: "Candid coverage so you can enjoy the day.", perHour: 2500, minHours: 2, maxHours: 8, photosPerHour: 20, colors: ["#a3432f", "#f7d58b"] },
+    { id: "newborn", name: "Newborn and maternity", text: "Soft light and plenty of patience.", perHour: 2000, minHours: 1, maxHours: 3, photosPerHour: 10, colors: ["#b98f7a", "#fbeee3"] },
+  ],
+  addons: [
+    { id: "extra", name: "20 more edited photos", price: 600 },
+    { id: "album", name: "Printed album, 20 pages", price: 2800 },
+    { id: "look", name: "Extra outfit or look change", price: 500 },
+    { id: "rush", name: "Rush delivery in 48 hours", price: 900 },
+    { id: "travel", name: "Travel outside the city", price: 1500 },
+  ],
+  slots: ["Morning", "Afternoon", "Evening"],
+};
+
+export const DEVELOPER = { name: "Aman Raj", phone: "9852104967" };

@@ -1,0 +1,229 @@
+import { lazy, Suspense, useState, type CSSProperties, type FormEvent } from "react";
+import { Camera, MapPin, MessageCircle, Phone, X } from "lucide-react";
+import { addShoot, bookingMessage, listTotal, removeShoot, shootFromParam, today, whatsappUrl } from "./logic.js";
+import { DEVELOPER, PLACE } from "./site";
+import { photo, Pic, PhotoStrip, useFx, Words } from "./fx";
+import { Band, Faq, Gallery, Steps } from "./sections";
+import { href, page } from "./nav";
+import { Marquee, Stats, useFlair } from "./flair";
+import { ShootForm, ShootPlanner, rupees, STATS, WORDS, type Item, type Shoot } from "./extras";
+import { wants3D } from "./wants3d";
+
+const Hero3D = lazy(() => import("./Hero3D"));
+
+const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PLACE.mapQuery)}`;
+const hello = whatsappUrl(PLACE.phone, `Hello ${PLACE.name}, I have a question about a photo shoot.`);
+const NAV = [["Home", ""], ["Shoots", "packages/"], ["About", "about/"], ["Gallery", "gallery/"], ["Contact", "contact/"]] as const;
+const current = { home: "", main: "packages/", about: "about/", gallery: "gallery/", contact: "contact/" }[page];
+const tile = ([a, b]: string[]) => ({ "--a": a, "--b": b }) as CSSProperties;
+const startList = (): Item[] => {
+  const s = shootFromParam(PLACE.shoots, PLACE.addons, new URLSearchParams(location.search).get("add"));
+  return s ? [s] : [];
+};
+
+function Card({ shoot, onAdd }: { shoot: Shoot; onAdd: (item: Item) => void }) {
+  return (
+    <article id={shoot.id} data-reveal data-tilt className="scroll-mt-24 overflow-hidden rounded-lg border border-line bg-white">
+      <div className="frame relative aspect-[16/7]" style={tile(shoot.colors)} aria-hidden />
+      <div className="grid gap-3 p-4 sm:p-5">
+        <div>
+          <h3 className="font-display text-2xl font-bold leading-tight">{shoot.name}</h3>
+          <p className="text-muted">{shoot.text} From {rupees(shoot.perHour)} an hour, at least {shoot.minHours} {shoot.minHours === 1 ? "hour" : "hours"}.</p>
+        </div>
+        <ShootForm shoot={shoot} action={(item) => <button type="button" className="btn btn-solid" onClick={() => onAdd(item)}>Add to my booking</button>} />
+      </div>
+    </article>
+  );
+}
+
+export default function App() {
+  useFx();
+  useFlair();
+  const [show3D] = useState(() => page === "home" && wants3D());
+  const [list, setList] = useState<Item[]>(startList);
+  const count = list.length;
+
+  const send = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    const details = { name: String(f.get("name")), date: String(f.get("date")), slot: String(f.get("slot")) };
+    if (list.length) window.open(whatsappUrl(PLACE.phone, bookingMessage(PLACE.name, list, details)), "_blank", "noopener");
+  };
+
+  const bookLink = page === "main" ? "#booking" : href("packages/#booking");
+  const Head = ({ title, text, image }: { title: string; text: string; image: string }) => (
+    <section className="hero-photo flex min-h-[34svh] items-center bg-ink py-12 text-white [--shade:linear-gradient(90deg,var(--color-ink)_20%,color-mix(in_oklab,var(--color-ink)_65%,transparent)_70%,color-mix(in_oklab,var(--color-ink)_40%,transparent))]">
+      <img src={photo(image)} alt="" fetchPriority="high" />
+      <div className="wrap relative">
+        <h1 className="font-display text-5xl font-bold leading-tight md:text-7xl"><Words text={title} /></h1>
+        <p className="mt-3 max-w-xl text-lg text-white/85">{text}</p>
+      </div>
+    </section>
+  );
+
+  return (
+    <>
+      <header className="sticky top-0 z-20 border-b border-line bg-page">
+        <div className="wrap flex items-center justify-between gap-3 py-3">
+          <a href={href("")} className="inline-flex items-center gap-2 font-display text-2xl font-bold text-ink"><Camera size={22} className="text-ember" aria-hidden />{PLACE.name}</a>
+          <nav aria-label="Pages" className="hidden gap-6 font-bold md:flex">
+            {NAV.map(([label, slug]) => <a key={label} href={href(slug)} aria-current={slug === current ? "page" : undefined} className="navlink">{label}</a>)}
+          </nav>
+          <a className="btn" href={bookLink}><Camera size={18} aria-hidden />{page === "main" ? `Booking (${count})` : "Plan a shoot"}</a>
+        </div>
+        <nav aria-label="Pages (phone)" className="wrap flex gap-5 overflow-x-auto pb-2 text-sm font-bold whitespace-nowrap md:hidden">
+          {NAV.map(([label, slug]) => <a key={label} href={href(slug)} aria-current={slug === current ? "page" : undefined} className="navlink">{label}</a>)}
+        </nav>
+      </header>
+
+      <main>
+        {page === "home" && (
+          <>
+            <section className="hero-photo flex min-h-[70svh] items-center bg-ink py-14 text-white [--shade:linear-gradient(90deg,var(--color-ink)_20%,color-mix(in_oklab,var(--color-ink)_65%,transparent)_70%,color-mix(in_oklab,var(--color-ink)_40%,transparent))]">
+              <img src={photo("hero")} alt="" fetchPriority="high" onError={(e) => e.currentTarget.remove()} />
+              {show3D ? <Suspense fallback={null}><Hero3D /></Suspense> : <span className="glint" aria-hidden />}
+              <div className="wrap relative">
+                <p className="font-bold uppercase tracking-[0.25em] text-gold">{PLACE.tagline}</p>
+                <h1 className="mt-4 max-w-4xl font-display text-5xl font-bold leading-tight md:text-7xl"><Words text="Keep the moment," /> <em className="text-gold"><Words text="not just the day." from={3} /></em></h1>
+                <p className="mt-5 max-w-lg text-lg text-white/80">Weddings, portraits, family and product shoots. Plan yours, see the price and book on WhatsApp.</p>
+                <a className="btn mt-8 border-gold bg-gold text-ink" href="#plan">Plan a shoot</a>
+              </div>
+            </section>
+
+            <div className="py-4"><PhotoStrip names={["s1", "s2", "s3", "s4", "s5", "s6"]} /></div>
+
+            <section className="wrap py-14">
+              <h2 className="title" data-reveal>What we shoot</h2>
+              <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {PLACE.shoots.map((s) => (
+                  <li key={s.id} data-reveal data-tilt className="overflow-hidden rounded-lg border border-line bg-white">
+                    <a href={href(`packages/#${s.id}`)} className="block">
+                      <div className="frame relative aspect-[16/8]" style={tile(s.colors)} aria-hidden />
+                      <div className="p-4">
+                        <p className="font-display text-xl font-bold">{s.name}</p>
+                        <p className="text-muted">{s.text}</p>
+                      </div>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <Stats items={STATS} />
+            <div id="plan"><ShootPlanner /></div>
+            <Marquee words={WORDS} />
+
+            <Steps title="How a shoot works" steps={[["Plan and book", "Choose the shoot, hours and add-ons, then send your preferred date on WhatsApp."], ["Shoot day", "Arrive at the studio or tell us the venue. We guide you through the poses."], ["Get your photos", "Edited photos come in a private online folder. Albums are printed on request."]]} />
+            <Band image="hero" title="Have a date in mind?"><a href="#plan">Plan a shoot</a></Band>
+          </>
+        )}
+
+        {page === "main" && (
+          <>
+            <Head title="What we shoot" text="Set it up, see the guide price and add it to your booking." image="s2" />
+            <section className="wrap py-12">
+              <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+                {PLACE.shoots.map((s) => <Card key={s.id} shoot={s} onAdd={(item) => setList((l) => addShoot(l, item) as Item[])} />)}
+              </div>
+            </section>
+
+            <section id="booking" className="wrap scroll-mt-20 pb-14">
+              <form onSubmit={send} className="mx-auto grid max-w-xl gap-4 rounded-lg border border-line bg-white p-5 sm:p-6">
+                <h2 className="font-display text-3xl font-bold">Your booking</h2>
+                {list.length === 0 ? (
+                  <p className="text-muted">Empty. Set up a shoot above and add it.</p>
+                ) : (
+                  <ul className="grid gap-3">
+                    {list.map((s, i) => (
+                      <li key={`${s.id}-${i}`} className="flex items-start gap-2 border-b border-line pb-3">
+                        <span className="min-w-0 flex-1 font-bold">{s.name}
+                          <span className="block text-sm font-normal text-muted">{s.hours} {s.hours === 1 ? "hour" : "hours"}{s.addonNames.length ? `, ${s.addonNames.join(", ")}` : ""}</span>
+                        </span>
+                        <span className="font-bold tabular-nums">{rupees(s.price)}</span>
+                        <button type="button" className="btn size-11 p-0" aria-label={`Remove ${s.name}`} onClick={() => setList((x) => removeShoot(x, i) as Item[])}><X size={16} aria-hidden /></button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <p className="flex justify-between text-xl font-bold" aria-live="polite"><span>Guide total</span><span>{rupees(listTotal(list))}</span></p>
+                <label className="label">Your name<input className="field" name="name" required maxLength={60} pattern=".*\S.*" autoComplete="name" /></label>
+                <div className="grid grid-cols-2 gap-3">
+                  <label className="label">Preferred date<input className="field" type="date" name="date" required min={today()} /></label>
+                  <label className="label">Time of day
+                    <select className="field" name="slot">{PLACE.slots.map((s) => <option key={s}>{s}</option>)}</select>
+                  </label>
+                </div>
+                <button type="submit" className="btn btn-solid disabled:cursor-default disabled:opacity-50" disabled={!list.length}><MessageCircle size={18} aria-hidden />Request on WhatsApp</button>
+                <p className="text-sm text-muted">Guide prices only; the studio confirms the price and whether the date is free. No online payment. This website stores nothing.</p>
+              </form>
+            </section>
+          </>
+        )}
+
+        {page === "about" && (
+          <>
+            <Head title="About the studio" text="Calm sets, honest light." image="s3" />
+            <section className="wrap grid items-center gap-10 py-14 lg:grid-cols-2">
+              <div data-reveal>
+                <h2 className="title">Photos you will want to keep</h2>
+                <p className="mt-4 text-lg text-muted">Kshan is a photo studio for weddings, portraits, family and kids, product photos, birthdays and newborn shoots. We work in natural light and soft studio light, guide you through the poses so nobody has to feel awkward, and edit every photo by hand before it reaches you. Visit the studio or tell us the venue and we will come to you.</p>
+              </div>
+              <Pic name="s4" alt="" className="zoom aspect-[4/3] rounded-lg" />
+            </section>
+            <Faq items={[["How do I get my photos?", "In a private online folder, usually within a week. Rush delivery in 48 hours is an add-on."], ["Do you shoot outside the studio?", "Yes. Tell the studio the venue. Travel outside the city is an add-on."], ["How many photos do I get?", "It depends on the shoot and the hours. The guide price shows the number of edited photos."], ["Can I pick the date?", "Choose a preferred date and time of day. The studio confirms if it is free."], ["Do you print albums?", "Yes. A 20 page printed album is an add-on."], ["Is the price final?", "The price on this site is a guide. The studio confirms the final price after hearing your plan."]]} />
+          </>
+        )}
+
+        {page === "gallery" && (
+          <>
+            <Head title="Gallery" text="Light, lenses and places we love." image="s6" />
+            <Gallery names={["hero", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8"]} />
+          </>
+        )}
+
+        {page === "contact" && (
+          <>
+            <Head title="Contact" text="Visit the studio or ask on WhatsApp." image="s5" />
+            <section className="wrap grid gap-8 py-14 md:grid-cols-3">
+              <div data-reveal>
+                <h2 className="text-2xl font-extrabold">Hours</h2>
+                <p className="mt-2 text-lg">{PLACE.hoursText}</p>
+              </div>
+              <div data-reveal>
+                <h2 className="text-2xl font-extrabold">Studio</h2>
+                <p className="mt-2 text-lg text-muted">{PLACE.address}</p>
+                <a className="btn mt-4" href={directions} target="_blank" rel="noreferrer"><MapPin size={18} aria-hidden />Open in Google Maps</a>
+              </div>
+              <div data-reveal>
+                <h2 className="text-2xl font-extrabold">Ask us</h2>
+                <p className="mt-2 text-lg text-muted">Dates, packages, venues or a custom shoot.</p>
+                <a className="btn btn-solid mt-4" href={hello} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden />WhatsApp</a>
+              </div>
+            </section>
+            <Band image="hero" title="Have a date in mind?"><a href={href("packages/")}>See what we shoot</a></Band>
+          </>
+        )}
+      </main>
+
+      <footer className="bg-ink pb-24 pt-8 text-sm text-white/80 md:pb-8">
+        <div className="wrap grid gap-6 md:grid-cols-3">
+          <div>
+            <p className="font-display text-2xl font-bold text-white">{PLACE.name}</p>
+            <p>{PLACE.tagline}</p>
+            <p className="mt-2">{PLACE.hoursText}</p>
+          </div>
+          <nav aria-label="Footer pages" className="flex flex-wrap gap-x-5 gap-y-1">
+            {NAV.map(([label, slug]) => <a key={label} href={href(slug)} className="hover:underline">{label}</a>)}
+          </nav>
+          <p className="md:text-right">Website by <a className="font-bold text-gold underline" href={whatsappUrl(DEVELOPER.phone, `I want a website like ${PLACE.name}.`)} target="_blank" rel="noreferrer">{DEVELOPER.name}</a></p>
+        </div>
+      </footer>
+
+      <nav aria-label="Quick actions" className="fixed inset-x-0 bottom-0 z-10 flex gap-2 border-t border-line bg-white p-3 md:hidden">
+        {PLACE.phone && <a className="btn flex-1" href={`tel:+91${PLACE.phone}`}><Phone size={18} aria-hidden />Call</a>}
+        <a className="btn flex-1" href={hello} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden />WhatsApp</a>
+        <a className="btn btn-solid flex-1" href={bookLink}>{page === "main" ? `Booking (${count})` : "Plan a shoot"}</a>
+      </nav>
+    </>
+  );
+}

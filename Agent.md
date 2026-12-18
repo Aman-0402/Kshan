@@ -1,0 +1,67 @@
+# Kshan: agent rules, map and progress
+
+Read this first, then open only the files your task touches.
+
+## Rules
+
+1. **Commit and push to `origin/main` after every change**, without waiting to be asked.
+2. **No co-author.** No `Co-Authored-By` line or any other co-author or tool attribution in commits.
+3. Add an entry to "Progress" below with every change, and keep "Still to do" current.
+4. Keep `noindex`. No real business's name, prices or photos, no invented reviews or ratings. No online payment.
+5. This repository is public: no lead data, no secrets.
+6. Respect `prefers-reduced-motion`. Keep the page free of sideways scroll from 320px to 2560px.
+7. Content width is at most 1550px (`wrap` in `src/index.css`).
+
+## Goal
+
+A frontend-only sample website for photo studios (weddings, portraits, family and kids, product photos, events, newborn),
+shown to owners in Bokaro Steel City to sell them a website. English. No backend.
+
+- Live: https://aman-0402.github.io/Kshan/
+- Code: https://github.com/Aman-0402/Kshan
+- Stack: React 19, TypeScript, Vite 8, Tailwind CSS 4, lucide-react, Lenis (smooth scroll), three.js (hero only).
+- Prices are guide prices (invented for the demo). The studio confirms the real price and date. No payment online.
+
+## Pages
+
+Separate HTML files, built by Vite (`build.rollupOptions.input` in `vite.config.ts`).
+
+| URL | Page | Holds |
+|---|---|---|
+| `/` | Home | Hero with a 3D camera (a soft glow without 3D), photo strip, what we shoot, counted numbers, shoot planner with a lens aperture, word band, steps, closing band |
+| `/packages/` | Main | A card per shoot type with hours and add-ons, plus the booking list with date and time of day that sends on WhatsApp |
+| `/about/` | About | Story, photo, FAQ |
+| `/gallery/` | Gallery | Photo grid with lightbox |
+| `/contact/` | Contact | Hours, address, map link, WhatsApp |
+
+Home hands a plan to the shoots page with `packages/?add=id|hours|addon,addon` (read by `shootFromParam`).
+
+## File map
+
+| File | What it holds |
+|---|---|
+| `src/site.ts` | Name, phone, address, hours, shoot types with hourly price and limits, add-ons, time slots. Start here for a client. |
+| `src/logic.js` | Quote, booking list, WhatsApp message, address parsing. Tested in `test/`. |
+| `src/App.tsx` | All five pages plus header, footer and phone bar. `page` decides which one renders. |
+| `src/extras.tsx` | `ShootForm` (hours, add-ons, live price), `ShootPlanner` (Home), `Aperture`, stats and marquee words |
+| `src/Hero3D.tsx`, `src/wants3d.ts` | The lazy 3D camera hero and the check for who gets it (760px and wider, WebGL2, no reduced motion) |
+| `src/flair.tsx` | Cursor glow, magnetic buttons, click burst, count-up numbers, word marquee |
+| `src/fx.tsx`, `src/fx.css`, `src/sections.tsx` | Reveal and tilt, smooth scroll, steps, FAQ, band, gallery |
+| `src/index.css` | Theme colours (ink, ember, gold), fonts, photo-frame tiles, aperture |
+| `public/photos/`, `PHOTOS.md` | hero, s1 to s8 (webp) and their sources |
+
+## Commands
+
+`npm run dev` (port 5190), `npm test`, `npm run check`, `npm run build`.
+
+If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run rerun <run id>`.
+
+## Progress
+
+- Built from the Chhapai demo's structure: five pages, shoot planner, booking list to WhatsApp, 3D camera hero, flair effects, CC0 photos.
+
+## Still to do
+
+- Real studio name, phone number, address, prices and add-ons from the client (`src/site.ts`).
+- The owner's own photos in place of the stock ones (the stock set has few pictures of finished shoots).
+- Accessibility audit, speed budget and uptime monitoring have not been done.
