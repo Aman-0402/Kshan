@@ -1,4 +1,4 @@
-export type Page = "home" | "main" | "about" | "gallery" | "contact";
+export type Page = "home" | "main" | "about" | "gallery" | "contact" | "client";
 
 /** Which page this HTML file is. Set by data-page on the html element. */
 export const page = (document.documentElement.dataset.page ?? "home") as Page;

@@ -35,4 +35,9 @@ export const PLACE = {
   },
 };
 
+// Where locked client galleries live (folder with one sub-folder per gallery code).
+// Default is this site's own /client/ folder, which is only right for the demo: real client photos
+// should sit on private-ish file hosting and be set with VITE_GALLERY_BASE at build time (ends with a slash).
+export const GALLERY_BASE: string = import.meta.env.VITE_GALLERY_BASE || `${import.meta.env.BASE_URL}client/`;
+
 export const DEVELOPER = { name: "Aman Raj", phone: "9852104967" };

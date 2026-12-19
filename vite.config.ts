@@ -12,7 +12,7 @@ const csp: Plugin = {
     injectTo: "head-prepend",
     attrs: {
       "http-equiv": "Content-Security-Policy",
-      content: "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'",
+      content: `default-src 'self'; connect-src 'self' ${process.env.VITE_GALLERY_BASE ? new URL(process.env.VITE_GALLERY_BASE).origin : ""}; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'`,
     },
   }],
 };
@@ -30,6 +30,7 @@ export default defineConfig(({ command }) => ({
       about: fileURLToPath(new URL("./about/index.html", import.meta.url)),
       gallery: fileURLToPath(new URL("./gallery/index.html", import.meta.url)),
       contact: fileURLToPath(new URL("./contact/index.html", import.meta.url)),
+      client: fileURLToPath(new URL("./client/index.html", import.meta.url)),
       },
     },
   },

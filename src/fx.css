@@ -243,3 +243,12 @@ html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
 .datepick-day[aria-pressed="true"] { background: var(--color-ink); color: #fff; transform: translateZ(18px) translateY(-3px); box-shadow: 0 0.75rem 1rem -0.5rem rgb(0 0 0 / 0.5); }
 .datepick-day:disabled { color: var(--color-muted); opacity: 0.55; cursor: not-allowed; }
 .datepick-day.is-booked, .datepick-day.is-closed { text-decoration: line-through; }
+
+/* Client galleries: the form tips in, each photo swings up from the table with a stagger. */
+.vault-form { animation: vault-form 0.7s cubic-bezier(0.23, 1, 0.32, 1) backwards; transform-origin: 50% 0; }
+@keyframes vault-form { from { transform: perspective(1000px) rotateX(-18deg) translateY(1.5rem); opacity: 0; } }
+.vault-grid { perspective: 1500px; }
+.vault-tile { animation: vault-tile 0.8s cubic-bezier(0.23, 1, 0.32, 1) backwards; animation-delay: calc(var(--i) * 70ms); transform-origin: 50% 100%; }
+@keyframes vault-tile { from { transform: rotateX(40deg) translateY(2rem); opacity: 0; } }
+.vault-frame { box-shadow: 0 1.25rem 1.5rem -1.25rem rgb(0 0 0 / 0.55); transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1); }
+.vault-tile:hover .vault-frame { transform: translateY(-6px) rotateX(3deg) scale(1.02); }

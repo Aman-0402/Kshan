@@ -9,6 +9,7 @@ import { Marquee, Stats, useFlair } from "./flair";
 import { ShootForm, ShootPlanner, rupees, STATS, WORDS, type Item, type Shoot } from "./extras";
 import { wants3D } from "./wants3d";
 import DatePicker from "./DatePicker";
+import ClientGallery from "./ClientGallery";
 
 const Hero3D = lazy(() => import("./Hero3D"));
 const About3D = lazy(() => import("./About3D"));
@@ -19,7 +20,7 @@ const Globe3D = lazy(() => import("./Globe3D"));
 const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PLACE.mapQuery)}`;
 const hello = whatsappUrl(PLACE.phone, `Hello ${PLACE.name}, I have a question about a photo shoot.`);
 const NAV = [["Home", ""], ["Shoots", "packages/"], ["About", "about/"], ["Gallery", "gallery/"], ["Contact", "contact/"]] as const;
-const current = { home: "", main: "packages/", about: "about/", gallery: "gallery/", contact: "contact/" }[page];
+const current = { home: "", main: "packages/", about: "about/", gallery: "gallery/", contact: "contact/", client: "-" }[page];
 const tile = ([a, b]: string[]) => ({ "--a": a, "--b": b }) as CSSProperties;
 const startList = (): Item[] => {
   const s = shootFromParam(PLACE.shoots, PLACE.addons, new URLSearchParams(location.search).get("add"));
@@ -235,6 +236,13 @@ export default function App() {
           </>
         )}
 
+        {page === "client" && (
+          <>
+            <Head title="Client photos" text="A private page for your photos. View them and download in full size." image="s5" />
+            <ClientGallery />
+          </>
+        )}
+
         {page === "contact" && (
           <>
             <section className={`hero-photo flex min-h-[44svh] items-center bg-ink py-12 text-white ${show3D ? "max-lg:pb-[28rem] lg:min-h-[34rem]" : ""} [--shade:radial-gradient(ellipse_at_75%_50%,color-mix(in_oklab,var(--color-ink)_55%,transparent),var(--color-ink)_75%),linear-gradient(90deg,var(--color-ink)_20%,color-mix(in_oklab,var(--color-ink)_65%,transparent)_70%,color-mix(in_oklab,var(--color-ink)_40%,transparent))]`}>
@@ -278,6 +286,7 @@ export default function App() {
           </div>
           <nav aria-label="Footer pages" className="flex flex-wrap gap-x-5 gap-y-1">
             {NAV.map(([label, slug]) => <a key={label} href={href(slug)} className="hover:underline">{label}</a>)}
+            <a href={href("client/")} className="hover:underline">Client photos</a>
           </nav>
           <p className="md:text-right">Website by <a className="font-bold text-gold underline" href={whatsappUrl(DEVELOPER.phone, `I want a website like ${PLACE.name}.`)} target="_blank" rel="noreferrer">{DEVELOPER.name}</a></p>
         </div>

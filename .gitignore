@@ -3,3 +3,6 @@ dist/
 .env
 .env.*
 .playwright-cli/
+# Real client galleries stay off this public repo. Only the demo one is kept.
+public/client/*
+!public/client/demo/
