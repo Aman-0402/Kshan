@@ -171,7 +171,11 @@ export default function Corridor3D() {
       frame = requestAnimationFrame(draw);
       const dt = Math.min((now - last) / 1000, 0.1);
       last = now;
-      if (!onScreen || document.hidden) return;
+      if (!onScreen || document.hidden) {
+        // Keep the scroll position current so coming back to the top does not look like a sudden rush.
+        lastScroll = scrollY;
+        return;
+      }
       // Scrolling speeds the corridor up, then it settles back to a slow drift.
       boost += (Math.min(Math.abs(scrollY - lastScroll) * 0.2, 14) - boost) * 0.1;
       lastScroll = scrollY;

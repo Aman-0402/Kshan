@@ -55,6 +55,8 @@ export function Gallery({ names }: { names: string[] }) {
   const box = useRef<HTMLDialogElement>(null);
   const [at, setAt] = useState(0);
   const go = (n: number) => setAt((at + n + names.length) % names.length);
+  // Swipe left or right in the viewer to change photo (touch and pen; a mouse click never travels far enough).
+  const start = useRef<[number, number] | null>(null);
   return (
     <section className="wrap py-14">
       <ul className="gallery">
@@ -66,7 +68,16 @@ export function Gallery({ names }: { names: string[] }) {
           </li>
         ))}
       </ul>
-      <dialog ref={box} className="lightbox" aria-label="Photo viewer" onClick={(e) => e.target === e.currentTarget && box.current?.close()}
+      <dialog ref={box} className="lightbox" aria-label="Photo viewer" data-lenis-prevent
+        onPointerDown={(e) => { start.current = [e.clientX, e.clientY]; }}
+        onPointerUp={(e) => {
+          const from = start.current;
+          start.current = null;
+          if (!from || e.pointerType === "mouse") return;
+          const dx = e.clientX - from[0];
+          if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(e.clientY - from[1]) * 1.5) go(dx < 0 ? 1 : -1);
+        }}
+        onClick={(e) => e.target === e.currentTarget && box.current?.close()}
         onKeyDown={(e) => { if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); }}>
         <img src={photo(names[at])} alt={`Photo ${at + 1} of ${names.length}`} />
         <button type="button" className="lb-btn lb-prev" aria-label="Previous photo" onClick={() => go(-1)}><ChevronLeft aria-hidden /></button>

@@ -92,7 +92,7 @@ html.lenis { scroll-behavior: auto; }
 .gallery button:hover img { transform: scale(1.05); }
 .lightbox { margin: auto; max-width: min(96vw, 1400px); max-height: 94svh; border: 0; background: transparent; padding: 0; overflow: visible; }
 .lightbox::backdrop { background: rgb(0 0 0 / 0.88); }
-.lightbox img { display: block; max-width: 96vw; max-height: 88svh; width: auto; height: auto; margin: auto; border-radius: 0.75rem; }
+.lightbox img { touch-action: pan-y; display: block; max-width: 96vw; max-height: 88svh; width: auto; height: auto; margin: auto; border-radius: 0.75rem; }
 .lb-btn { position: absolute; display: grid; width: 3rem; height: 3rem; cursor: pointer; place-items: center; border-radius: 999px; background: rgb(255 255 255 / 0.9); color: #111; }
 .lb-prev { left: 0.5rem; top: 50%; translate: 0 -50%; }
 .lb-next { right: 0.5rem; top: 50%; translate: 0 -50%; }
@@ -217,3 +217,6 @@ p, li { text-wrap: pretty; }
 .gallery3d .gallery button:hover, .gallery3d .gallery button:focus-visible { transform: translateY(-6px) rotateX(3deg) scale(1.02); box-shadow: 0 2rem 2.25rem -1.25rem rgb(0 0 0 / 0.6); }
 .gallery3d .lightbox[open] img { animation: lb-turn 0.7s cubic-bezier(0.23, 1, 0.32, 1); }
 @keyframes lb-turn { from { transform: perspective(1400px) rotateY(-40deg) scale(0.88); opacity: 0; } }
+
+/* Keep the page still behind an open photo viewer (the scrollbar space stays so nothing jumps). */
+html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
