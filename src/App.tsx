@@ -11,6 +11,7 @@ import { wants3D } from "./wants3d";
 import DatePicker from "./DatePicker";
 import ClientGallery from "./ClientGallery";
 import ReviewsWall from "./ReviewsWall";
+import QrCard from "./QrCard";
 
 const Hero3D = lazy(() => import("./Hero3D"));
 const About3D = lazy(() => import("./About3D"));
@@ -274,6 +275,7 @@ export default function App() {
                 <a className="btn btn-solid mt-4" href={hello} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden />WhatsApp</a>
               </div>
             </section>
+            <QrCard />
             <Band image="hero" title="Have a date in mind?"><a href={href("packages/")}>See what we shoot</a></Band>
           </>
         )}
