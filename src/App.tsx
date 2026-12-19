@@ -79,7 +79,7 @@ export default function App() {
       <main className={page === "home" ? "home3d" : undefined}>
         {page === "home" && (
           <>
-            <section className="hero-photo flex min-h-[70svh] items-center bg-ink py-14 text-white [--shade:radial-gradient(ellipse_at_72%_50%,color-mix(in_oklab,var(--color-ink)_55%,transparent),var(--color-ink)_75%),linear-gradient(90deg,var(--color-ink)_20%,color-mix(in_oklab,var(--color-ink)_65%,transparent)_70%,color-mix(in_oklab,var(--color-ink)_40%,transparent))]">
+            <section className={`hero-photo flex min-h-[70svh] items-center bg-ink py-14 text-white ${show3D ? "max-lg:pb-[24rem]" : ""} [--shade:radial-gradient(ellipse_at_72%_50%,color-mix(in_oklab,var(--color-ink)_55%,transparent),var(--color-ink)_75%),linear-gradient(90deg,var(--color-ink)_20%,color-mix(in_oklab,var(--color-ink)_65%,transparent)_70%,color-mix(in_oklab,var(--color-ink)_40%,transparent))]`}>
               <img src={photo("hero")} alt="" fetchPriority="high" onError={(e) => e.currentTarget.remove()} />
               {show3D ? <Suspense fallback={null}><Hero3D /></Suspense> : <span className="glint" aria-hidden />}
               <div className="wrap relative">

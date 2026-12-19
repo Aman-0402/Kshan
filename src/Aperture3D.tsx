@@ -1,12 +1,21 @@
 import { useEffect, useRef } from "react";
 import {
   ACESFilmicToneMapping, AmbientLight, DirectionalLight, Group, Material, Mesh, MeshStandardMaterial, PerspectiveCamera, PMREMGenerator,
-  PointLight, SphereGeometry, SRGBColorSpace, Scene, TorusGeometry, WebGLRenderer,
+  PointLight, Shape, ExtrudeGeometry, SphereGeometry, SRGBColorSpace, Scene, TorusGeometry, WebGLRenderer,
 } from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import { blade } from "./loader3d";
 
-const N = 9;
+const N = 12;
+/** A slim iris blade with a curved inner edge. +y points to the centre of the lens, the pivot sits on the outer ring. */
+function slimBlade() {
+  const s = new Shape();
+  s.moveTo(0, 0);
+  s.lineTo(2.1, 0);
+  s.quadraticCurveTo(1.2, 0.2, 0.15, 0.5);
+  s.lineTo(0, 0.5);
+  s.closePath();
+  return new ExtrudeGeometry(s, { depth: 0.02, bevelEnabled: true, bevelSize: 0.012, bevelThickness: 0.012, bevelSegments: 2, curveSegments: 14 });
+}
 const lerp = (a: number, b: number, v: number) => a + (b - a) * v;
 
 /** A real 3D lens iris for the shoot planner. `level` runs 0 (small) to 1 (wide): the blades swing open as the shoot gets longer. */
@@ -38,7 +47,7 @@ export default function Aperture3D({ level }: { level: number }) {
 
     const gold = new MeshStandardMaterial({ color: 0xe9b44c, roughness: 0.22, metalness: 1 });
     const steel = new MeshStandardMaterial({ color: 0xcfc8bc, roughness: 0.3, metalness: 0.9 });
-    const iron = new MeshStandardMaterial({ color: 0x2b2622, roughness: 0.38, metalness: 0.85 });
+    const iron = new MeshStandardMaterial({ color: 0x3a342e, roughness: 0.28, metalness: 0.95 });
     const light = new MeshStandardMaterial({ color: 0xffffff, emissive: 0xffb347, emissiveIntensity: 2, roughness: 1 });
 
     const lens = new Group();
@@ -50,11 +59,11 @@ export default function Aperture3D({ level }: { level: number }) {
     inner.position.z = 0.1;
     lens.add(outer, edge, inner);
 
-    const bladeGeo = blade();
+    const bladeGeo = slimBlade();
     const blades: Mesh[] = [];
     for (let i = 0; i < N; i++) {
       const m = new Mesh(bladeGeo, iron);
-      m.position.z = i * 0.012;
+      m.position.z = i * 0.006;
       lens.add(m);
       blades.push(m);
     }
@@ -106,8 +115,8 @@ export default function Aperture3D({ level }: { level: number }) {
       const sweep = lerp(1.45, 0.4, o);
       blades.forEach((m, i) => {
         const th = (i / N) * Math.PI * 2 + t * 0.12 + open * 0.8;
-        m.position.x = Math.cos(th) * 1.72;
-        m.position.y = Math.sin(th) * 1.72;
+        m.position.x = Math.cos(th) * 1.8;
+        m.position.y = Math.sin(th) * 1.8;
         m.rotation.z = th + Math.PI / 2 + sweep;
       });
       light.emissiveIntensity = lerp(0.8, 2.4, o);

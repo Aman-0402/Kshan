@@ -160,8 +160,8 @@ export default function Hero3D() {
       const { width, height } = host.getBoundingClientRect();
       renderer.setSize(width, height, false);
       camera.aspect = width / Math.max(height, 1);
-      // Wider than tall fits as is; a narrow box pulls the camera back so the ring is never cropped.
-      camera.position.z = camera.aspect < 1.1 ? 12 * (1.1 / camera.aspect) : 12;
+      // The view angle is vertical, so any box at least as wide as tall fits as is; a narrow box pulls the camera back so the ring is never cropped.
+      camera.position.z = 12 * Math.max(1, 1.1 / camera.aspect);
       camera.updateProjectionMatrix();
     };
     size();
@@ -219,5 +219,5 @@ export default function Hero3D() {
     };
   }, []);
 
-  return <div ref={box} className="pointer-events-none absolute inset-y-0 right-0 hidden w-1/2 md:block lg:w-[60%]" aria-hidden />;
+  return <div ref={box} className="pointer-events-none absolute hidden md:block max-lg:inset-x-0 max-lg:bottom-0 max-lg:h-[22rem] lg:inset-y-0 lg:right-0 lg:w-[60%]" aria-hidden />;
 }
