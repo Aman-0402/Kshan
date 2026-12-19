@@ -30,7 +30,7 @@ Separate HTML files, built by Vite (`build.rollupOptions.input` in `vite.config.
 |---|---|---|
 | `/` | Home | Hero with a 3D photo-print carousel round a lens (a soft glow without 3D), photo strip, what we shoot, counted numbers, shoot planner with a lens aperture, word band, steps, closing band |
 | `/packages/` | Main | A card per shoot type with hours and add-ons, plus the booking list with date and time of day that sends on WhatsApp |
-| `/about/` | About | Story, photo, FAQ |
+| `/about/` | About | 3D film-strip hero, story with a fanned photo stack, FAQ |
 | `/gallery/` | Gallery | Photo grid with lightbox |
 | `/contact/` | Contact | Hours, address, map link, WhatsApp |
 
@@ -47,6 +47,7 @@ Home hands a plan to the shoots page with `packages/?add=id|hours|addon,addon` (
 | `src/Loader.tsx`, `src/loader3d.ts` | The 4 second 3D intro: gimbal rings, iris that squeezes and snaps, flash, fly-through. Once per visit (sessionStorage `kshan-intro`), `?intro` forces it, skipped for reduced motion and no WebGL2. Has a Skip button |
 | `src/Hero3D.tsx`, `src/wants3d.ts` | The lazy 3D hero (a ring of eight floating photo prints round a glowing lens) and the check for who gets it (760px and wider, WebGL2, no reduced motion) |
 | `src/Aperture3D.tsx` | Lazy 3D lens iris for the Home planner: twelve slim blades swing open with the hours slider (flat SVG `ApertureFlat` in `extras.tsx` without WebGL2). Slim curved blades of its own (`slimBlade`) |
+| `src/About3D.tsx` | Lazy 3D hero for About: twelve film frames wind up a glowing rod between two gold rings, turning with the scroll and leaning to the pointer. Same gate as the Home hero (`wants3D`) |
 | `src/flair.tsx` | Cursor glow, magnetic buttons, click burst, count-up numbers, word marquee |
 | `src/fx.tsx`, `src/fx.css`, `src/sections.tsx` | Reveal and tilt, smooth scroll, steps, FAQ, band, gallery |
 | `src/index.css` | Theme colours (ink, ember, gold), fonts, photo-frame tiles, aperture |
@@ -73,9 +74,11 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 
 - 2026-12-19: Home page fixes. Iris blades redone (12 slim curved blades, polished metal, instead of 9 chunky ones). Checked live with a browser: mouse lean on the hero ring, hours slider moving the iris and price (4 to 10 hours), 390px layout (hero, cards, planner, iris, steps), no sideways scroll at 390, 900 and 1440. Fixed: at 760 to 1023px the hero ring sat on top of the headline, so there it now sits in its own band under the text (`Hero3D` canvas `max-lg:h-[22rem]`, hero `max-lg:pb-[24rem]` in `App.tsx`). Not tested: the scroll-driven turn and the four-second flash were not seen in motion (code only), and phones under 760px keep the soft glow instead of the 3D ring by design.
 
+- 2026-12-19: About page in 3D (About only; Shoots, Gallery and Contact still to do). New hero `src/About3D.tsx`: a spiral of film frames (with sprocket holes and s1 to s8 as pictures) round a glowing rod, between two spinning gold rings, with dust. The story photo is now a fanned stack of three prints that opens on hover (CSS 3D in `fx.css` under `main.about3d`), and the questions tip forward into place on scroll. Hero is inline in `App.tsx` for About (the shared `Head` is unchanged for the other pages). Checked in a browser at 1440, 900 and 390px: no sideways scroll, no console errors; at 760 to 1023px the spiral sits in its own band under the title. Not seen in motion: the scroll turn. Phones under 760px keep the plain photo hero.
+
 ## Still to do
 
-- 3D for About, Shoots, Gallery and Contact, one page per round (Home is done).
+- 3D for Shoots, Gallery and Contact, one page per round (Home and About are done).
 - Real studio name, phone number, address, prices and add-ons from the client (`src/site.ts`).
 - The owner's own photos in place of the stock ones (the stock set has few pictures of finished shoots).
 - Accessibility audit, speed budget and uptime monitoring have not been done.

@@ -10,6 +10,7 @@ import { ShootForm, ShootPlanner, rupees, STATS, WORDS, type Item, type Shoot } 
 import { wants3D } from "./wants3d";
 
 const Hero3D = lazy(() => import("./Hero3D"));
+const About3D = lazy(() => import("./About3D"));
 
 const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PLACE.mapQuery)}`;
 const hello = whatsappUrl(PLACE.phone, `Hello ${PLACE.name}, I have a question about a photo shoot.`);
@@ -39,7 +40,7 @@ function Card({ shoot, onAdd }: { shoot: Shoot; onAdd: (item: Item) => void }) {
 export default function App() {
   useFx();
   useFlair();
-  const [show3D] = useState(() => page === "home" && wants3D());
+  const [show3D] = useState(() => (page === "home" || page === "about") && wants3D());
   const [list, setList] = useState<Item[]>(startList);
   const count = list.length;
 
@@ -76,7 +77,7 @@ export default function App() {
         </nav>
       </header>
 
-      <main className={page === "home" ? "home3d" : undefined}>
+      <main className={page === "home" ? "home3d" : page === "about" ? "about3d" : undefined}>
         {page === "home" && (
           <>
             <section className={`hero-photo flex min-h-[70svh] items-center bg-ink py-14 text-white ${show3D ? "max-lg:pb-[24rem]" : ""} [--shade:radial-gradient(ellipse_at_72%_50%,color-mix(in_oklab,var(--color-ink)_55%,transparent),var(--color-ink)_75%),linear-gradient(90deg,var(--color-ink)_20%,color-mix(in_oklab,var(--color-ink)_65%,transparent)_70%,color-mix(in_oklab,var(--color-ink)_40%,transparent))]`}>
@@ -162,13 +163,24 @@ export default function App() {
 
         {page === "about" && (
           <>
-            <Head title="About the studio" text="Calm sets, honest light." image="s3" />
+            <section className={`hero-photo flex min-h-[44svh] items-center bg-ink py-12 text-white ${show3D ? "max-lg:pb-[28rem] lg:min-h-[34rem]" : ""} [--shade:radial-gradient(ellipse_at_75%_50%,color-mix(in_oklab,var(--color-ink)_55%,transparent),var(--color-ink)_75%),linear-gradient(90deg,var(--color-ink)_20%,color-mix(in_oklab,var(--color-ink)_65%,transparent)_70%,color-mix(in_oklab,var(--color-ink)_40%,transparent))]`}>
+              <img src={photo("s3")} alt="" fetchPriority="high" />
+              {show3D && <Suspense fallback={null}><About3D /></Suspense>}
+              <div className="wrap relative">
+                <h1 className="font-display text-5xl font-bold leading-tight md:text-7xl"><Words text="About the studio" /></h1>
+                <p className="mt-3 max-w-xl text-lg text-white/85">Calm sets, honest light.</p>
+              </div>
+            </section>
             <section className="wrap grid items-center gap-10 py-14 lg:grid-cols-2">
               <div data-reveal>
                 <h2 className="title">Photos you will want to keep</h2>
                 <p className="mt-4 text-lg text-muted">Kshan is a photo studio for weddings, portraits, family and kids, product photos, birthdays and newborn shoots. We work in natural light and soft studio light, guide you through the poses so nobody has to feel awkward, and edit every photo by hand before it reaches you. Visit the studio or tell us the venue and we will come to you.</p>
               </div>
-              <Pic name="s4" alt="" className="zoom aspect-[4/3] rounded-lg" />
+              <div className="stack3d" data-reveal="zoom">
+                <Pic name="s7" alt="" className="stack-card stack-back aspect-[4/3] rounded-lg" />
+                <Pic name="s2" alt="" className="stack-card stack-mid aspect-[4/3] rounded-lg" />
+                <Pic name="s4" alt="" className="stack-card stack-front aspect-[4/3] rounded-lg" />
+              </div>
             </section>
             <Faq items={[["How do I get my photos?", "In a private online folder, usually within a week. Rush delivery in 48 hours is an add-on."], ["Do you shoot outside the studio?", "Yes. Tell the studio the venue. Travel outside the city is an add-on."], ["How many photos do I get?", "It depends on the shoot and the hours. The guide price shows the number of edited photos."], ["Can I pick the date?", "Choose a preferred date and time of day. The studio confirms if it is free."], ["Do you print albums?", "Yes. A 20 page printed album is an add-on."], ["Is the price final?", "The price on this site is a guide. The studio confirms the final price after hearing your plan."]]} />
           </>

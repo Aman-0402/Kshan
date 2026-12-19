@@ -179,3 +179,20 @@ p, li { text-wrap: pretty; }
 .fx .home3d .steps .step-no { transform: rotateY(-180deg); transition: transform 0.9s cubic-bezier(0.23, 1, 0.32, 1) 0.25s; box-shadow: 0 0.5rem 1rem -0.4rem rgb(0 0 0 / 0.5); }
 .fx .home3d .steps li.in .step-no { transform: none; }
 .home3d .steps li:hover .step-no { transform: rotateY(360deg); transition-delay: 0s; }
+
+/* About in 3D (main.about3d): the story photos sit in a fanned stack that opens on hover, the questions tip forward into place. */
+.about3d .stack3d { position: relative; perspective: 1200px; transform-style: preserve-3d; padding: 1.5rem 1rem 3rem; }
+.about3d .stack3d::before { content: ""; position: absolute; inset: auto 8% 0.5rem; height: 1.5rem; border-radius: 50%; background: radial-gradient(ellipse, rgb(0 0 0 / 0.35), transparent 70%); filter: blur(6px); }
+.about3d .stack-card { box-shadow: 0 1.5rem 2.5rem -1rem rgb(0 0 0 / 0.5); border: 0.5rem solid #fff; transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1); }
+.about3d .stack-back, .about3d .stack-mid { position: absolute; inset: 1.5rem 1rem 3rem; }
+.about3d .stack-back { transform: rotateY(-14deg) rotateZ(-6deg) translateX(-8%) translateZ(-90px); }
+.about3d .stack-mid { transform: rotateY(-10deg) rotateZ(4deg) translateX(4%) translateZ(-40px); }
+.about3d .stack-front { position: relative; transform: rotateY(-8deg) rotateX(3deg); }
+.about3d .stack3d:hover .stack-back { transform: rotateY(-24deg) rotateZ(-10deg) translateX(-12%) translateZ(-110px); }
+.about3d .stack3d:hover .stack-mid { transform: rotateY(-18deg) rotateZ(7deg) translateX(10%) translateZ(-50px); }
+.about3d .stack3d:hover .stack-front { transform: rotateY(-2deg) rotateX(0deg) translateZ(30px); }
+.about3d .faq { perspective: 1400px; }
+.fx .about3d .faq details[data-reveal] { transform: rotateX(-24deg) translateY(2rem); transform-origin: 50% 0; transition-duration: 0.8s; }
+.fx .about3d .faq details[data-reveal].in { transform: none; }
+.about3d .faq details { box-shadow: 0 1.25rem 1.75rem -1.5rem rgb(0 0 0 / 0.5); transition: box-shadow 0.3s ease; }
+.about3d .faq details[open] { box-shadow: 0 1.75rem 2.25rem -1.25rem rgb(0 0 0 / 0.55); }
