@@ -12,6 +12,7 @@ import DatePicker from "./DatePicker";
 import ClientGallery from "./ClientGallery";
 import ReviewsWall from "./ReviewsWall";
 import QrCard from "./QrCard";
+import BeforeAfter from "./BeforeAfter";
 
 const Hero3D = lazy(() => import("./Hero3D"));
 const About3D = lazy(() => import("./About3D"));
@@ -236,6 +237,7 @@ export default function App() {
               </div>
             </section>
             <Gallery names={["hero", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8"]} />
+            <BeforeAfter />
           </>
         )}
 
