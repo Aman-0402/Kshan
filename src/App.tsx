@@ -1,4 +1,5 @@
-import { lazy, Suspense, useState, type CSSProperties, type FormEvent } from "react";
+import { Turn3D } from "./Turn3D";
+import { lazy, Suspense, useState, type FormEvent } from "react";
 import { Camera, Clock, MapPin, MessageCircle, Phone, X } from "lucide-react";
 import { addShoot, advanceAmount, bookingMessage, listTotal, removeShoot, shootFromParam, upiLink, whatsappUrl } from "./logic.js";
 import { DEVELOPER, PLACE } from "./site";
@@ -24,7 +25,6 @@ const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIC
 const hello = whatsappUrl(PLACE.phone, `Hello ${PLACE.name}, I have a question about a photo shoot.`);
 const NAV = [["Home", ""], ["Shoots", "packages/"], ["About", "about/"], ["Gallery", "gallery/"], ["Contact", "contact/"]] as const;
 const current = { home: "", main: "packages/", about: "about/", gallery: "gallery/", contact: "contact/", client: "-" }[page];
-const tile = ([a, b]: string[]) => ({ "--a": a, "--b": b }) as CSSProperties;
 const startList = (): Item[] => {
   const s = shootFromParam(PLACE.shoots, PLACE.addons, new URLSearchParams(location.search).get("add"));
   return s ? [s] : [];
@@ -32,8 +32,8 @@ const startList = (): Item[] => {
 
 function Card({ shoot, onAdd }: { shoot: Shoot; onAdd: (item: Item) => void }) {
   return (
-    <article id={shoot.id} data-reveal data-tilt className="scroll-mt-24 overflow-hidden rounded-lg border border-line bg-white">
-      <div className="frame relative aspect-[16/7]" style={tile(shoot.colors)} aria-hidden />
+    <article id={shoot.id} data-reveal className="scroll-mt-24 overflow-hidden rounded-lg border border-line bg-white">
+      <div className="shot"><Turn3D shoot={shoot} /></div>
       <div className="grid gap-3 p-4 sm:p-5">
         <div>
           <h3 className="font-display text-2xl font-bold leading-tight">{shoot.name}</h3>
@@ -115,9 +115,9 @@ export default function App() {
               <h2 className="title" data-reveal>What we shoot</h2>
               <ul className="shoot-grid mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {PLACE.shoots.map((s) => (
-                  <li key={s.id} data-reveal data-tilt className="overflow-hidden rounded-lg border border-line bg-white">
+                  <li key={s.id} data-reveal className="overflow-hidden rounded-lg border border-line bg-white">
                     <a href={href(`packages/#${s.id}`)} className="block">
-                      <div className="frame relative aspect-[16/8]" style={tile(s.colors)} aria-hidden />
+                      <div className="shot"><Turn3D shoot={s} /></div>
                       <div className="p-4">
                         <p className="font-display text-xl font-bold">{s.name}</p>
                         <p className="text-muted">{s.text}</p>
@@ -149,6 +149,7 @@ export default function App() {
               </div>
             </section>
             <section className="wrap py-12">
+              <h2 className="sr-only">Kinds of shoot</h2>
               <div className="cards3d grid gap-5 md:grid-cols-2 xl:grid-cols-3">
                 {PLACE.shoots.map((s) => <Card key={s.id} shoot={s} onAdd={(item) => setList((l) => addShoot(l, item) as Item[])} />)}
               </div>

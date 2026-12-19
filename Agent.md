@@ -45,6 +45,7 @@ Home hands a plan to the shoots page with `packages/?add=id|hours|addon,addon` (
 | `src/site.ts` | Name, phone, address, hours, shoot types with hourly price and limits, add-ons, time slots. Start here for a client. |
 | `src/logic.js` | Quote, booking list, WhatsApp message, address parsing. Tested in `test/`. |
 | `src/App.tsx` | All five pages plus header, footer and phone bar. `page` decides which one renders. |
+| `src/Turn3D.tsx`, `src/turn3d.css` | Turning 3D renders on the shoot cards |
 | `src/extras.tsx` | `ShootForm` (hours, add-ons, live price), `ShootPlanner` (Home), `Aperture`, stats and marquee words |
 | `src/DatePicker.tsx` | Month calendar on Shoots (3D tip-in on month change, picked day rises). Reads `public/availability.json` (dates the studio is full) with no-cache; falls back to all free if it cannot load |
 | `src/ClientGallery.tsx`, `src/vault.js`, `tools/make-gallery.mjs`, `client/index.html` | Client photos page (`/client/?g=<code>`): password unlocks a locked gallery, photos decrypt in the browser as they scroll into view, download one or all. `vault.js` = AES-GCM + PBKDF2 (310k rounds), shared by browser and Node. The tool locks a folder of photos into `public/client/<code>/` |
@@ -70,6 +71,8 @@ Home hands a plan to the shoots page with `packages/?add=id|hours|addon,addon` (
 If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run rerun <run id>`.
 
 ## Progress
+
+- 2026-12-19: The six shoot cards (Home and Shoots) had blank colour blocks; each now has its own 3D render that turns with the mouse (with the scroll on touch screens): `src/Turn3D.tsx`, `public/shoots3d/`, scenes in `film/shoots.js` (see `film/README.md`). Also fixed the invisible second row of the word band and a heading-order issue on Shoots. Axe: 0 issues on all five pages at 1280, 390 and 320px. Live Lighthouse mobile speed before this change was 52 to 71: speed is the next job.
 
 - 2026-12-18: added README.md (what the site is, live link, pages).
 - Built from the Chhapai demo's structure: five pages, shoot planner, booking list to WhatsApp, 3D camera hero, flair effects, CC0 photos.
@@ -117,4 +120,4 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 - Real before-and-after pairs from the studio for `src/ba-pairs.ts` (the sliders show placeholders until then).
 - Real studio name, phone number, address, prices and add-ons from the client (`src/site.ts`).
 - The owner's own photos in place of the stock ones (the stock set has few pictures of finished shoots).
-- Accessibility audit, speed budget and uptime monitoring have not been done.
+- Speed: live mobile Lighthouse 52 to 71 (2026-12-19). Speed budget and uptime monitoring have not been done.

@@ -6,3 +6,7 @@ dist/
 # Real client galleries stay off this public repo. Only the demo one is kept.
 public/client/*
 !public/client/demo/
+film/node_modules
+film/frames
+film/prof
+film/package*.json
