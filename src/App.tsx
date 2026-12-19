@@ -1,4 +1,5 @@
 import { Turn3D } from "./Turn3D";
+import { KINDS, PHOTOS } from "./gallery-photos";
 import { lazy, Suspense, useState, type FormEvent } from "react";
 import { Camera, Clock, MapPin, MessageCircle, Phone, X } from "lucide-react";
 import { addShoot, advanceAmount, bookingMessage, listTotal, removeShoot, shootFromParam, upiLink, whatsappUrl } from "./logic.js";
@@ -109,7 +110,7 @@ export default function App() {
               </div>
             </section>
 
-            <div className="py-4"><PhotoStrip names={["s1", "s2", "s3", "s4", "s5", "s6"]} /></div>
+            <div className="py-4"><PhotoStrip names={["wedding-2", "portrait-2", "family-2", "newborn-2", "events-3", "product-1", "wedding-3", "s3"]} /></div>
 
             <section className="wrap py-14">
               <h2 className="title" data-reveal>What we shoot</h2>
@@ -237,7 +238,7 @@ export default function App() {
                 <p className="mt-3 max-w-xl text-lg text-white/85">Light, lenses and places we love.</p>
               </div>
             </section>
-            <Gallery names={["hero", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8"]} />
+            <Gallery photos={PHOTOS} kinds={KINDS} />
             <BeforeAfter />
           </>
         )}

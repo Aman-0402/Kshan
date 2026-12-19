@@ -46,6 +46,7 @@ Home hands a plan to the shoots page with `packages/?add=id|hours|addon,addon` (
 | `src/logic.js` | Quote, booking list, WhatsApp message, address parsing. Tested in `test/`. |
 | `src/App.tsx` | All five pages plus header, footer and phone bar. `page` decides which one renders. |
 | `src/Turn3D.tsx`, `src/turn3d.css` | Turning 3D renders on the shoot cards |
+| `src/gallery-photos.ts` | Gallery photos and their filter groups |
 | `src/extras.tsx` | `ShootForm` (hours, add-ons, live price), `ShootPlanner` (Home), `Aperture`, stats and marquee words |
 | `src/DatePicker.tsx` | Month calendar on Shoots (3D tip-in on month change, picked day rises). Reads `public/availability.json` (dates the studio is full) with no-cache; falls back to all free if it cannot load |
 | `src/ClientGallery.tsx`, `src/vault.js`, `tools/make-gallery.mjs`, `client/index.html` | Client photos page (`/client/?g=<code>`): password unlocks a locked gallery, photos decrypt in the browser as they scroll into view, download one or all. `vault.js` = AES-GCM + PBKDF2 (310k rounds), shared by browser and Node. The tool locks a folder of photos into `public/client/<code>/` |
@@ -71,6 +72,8 @@ Home hands a plan to the shoots page with `packages/?add=id|hours|addon,addon` (
 If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run rerun <run id>`.
 
 ## Progress
+
+- 2026-12-19: 21 more CC0 photos (weddings, portraits, family, product, events, newborn). Gallery has filter buttons; the list is `src/gallery-photos.ts`. The Home photo strip uses the new ones. Portrait and family copies are 600px wide (the source site refuses scripted full-size downloads).
 
 - 2026-12-19: Home hero ring: the photo cards now show the photo on the back too (the far side was plain white).
 
@@ -123,5 +126,5 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 - Real reviews for `src/reviews.ts` from the studio (the wall shows placeholders until then).
 - Real before-and-after pairs from the studio for `src/ba-pairs.ts` (the sliders show placeholders until then).
 - Real studio name, phone number, address, prices and add-ons from the client (`src/site.ts`).
-- The owner's own photos in place of the stock ones (the stock set has few pictures of finished shoots).
+- The owner's own photos in place of the stock ones (stock shows people who are not clients; full-size portrait and family pictures would also look sharper in the viewer).
 - Speed: live mobile Lighthouse 52 to 71 (2026-12-19). Speed budget and uptime monitoring have not been done.

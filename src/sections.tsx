@@ -51,7 +51,9 @@ export function Band({ image, title, children }: { image: string; title: string;
 }
 
 /** Photo wall with a lightbox. Arrow keys move, Escape closes. Plain dialog, so focus is handled by the browser. */
-export function Gallery({ names }: { names: string[] }) {
+export function Gallery({ photos, kinds }: { photos: { name: string; kind: string }[]; kinds: string[] }) {
+  const [kind, setKind] = useState(kinds[0]);
+  const names = photos.filter((p) => kind === kinds[0] || p.kind === kind).map((p) => p.name);
   const box = useRef<HTMLDialogElement>(null);
   const [at, setAt] = useState(0);
   const go = (n: number) => setAt((at + n + names.length) % names.length);
@@ -59,7 +61,10 @@ export function Gallery({ names }: { names: string[] }) {
   const start = useRef<[number, number] | null>(null);
   return (
     <section className="wrap py-14">
-      <ul className="gallery">
+      <div className="chips mb-6" role="group" aria-label="Show">
+        {kinds.map((k) => <button key={k} type="button" className="chip" aria-pressed={k === kind} onClick={() => { setKind(k); setAt(0); }}>{k}</button>)}
+      </div>
+      <ul className="gallery" key={kind}>
         {names.map((n, i) => (
           <li key={n} data-reveal>
             <button type="button" aria-label={`Open photo ${i + 1} of ${names.length}`} onClick={() => { setAt(i); box.current?.showModal(); }}>
@@ -79,7 +84,7 @@ export function Gallery({ names }: { names: string[] }) {
         }}
         onClick={(e) => e.target === e.currentTarget && box.current?.close()}
         onKeyDown={(e) => { if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); }}>
-        <img src={photo(names[at])} alt={`Photo ${at + 1} of ${names.length}`} />
+        <img src={photo(names[at] ?? names[0])} alt={`Photo ${at + 1} of ${names.length}`} />
         <button type="button" className="lb-btn lb-prev" aria-label="Previous photo" onClick={() => go(-1)}><ChevronLeft aria-hidden /></button>
         <button type="button" className="lb-btn lb-next" aria-label="Next photo" onClick={() => go(1)}><ChevronRight aria-hidden /></button>
         <button type="button" className="lb-btn lb-close" aria-label="Close" onClick={() => box.current?.close()}><X aria-hidden /></button>
