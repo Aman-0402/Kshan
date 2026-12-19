@@ -50,7 +50,7 @@ export default function QrCard() {
 
   return (
     <section className="wrap pb-14">
-      <div data-reveal className="qr-card mx-auto grid max-w-3xl items-center gap-6 rounded-lg border border-line bg-white p-6 sm:grid-cols-[auto_1fr]">
+      <div data-reveal className="qr-card grid items-center gap-6 rounded-lg border border-line bg-white p-6 sm:grid-cols-[auto_1fr]">
         <div className="qr-code mx-auto w-48 rounded-lg border border-line p-1 sm:w-56" role="img" aria-label={`QR code that opens ${url}`} dangerouslySetInnerHTML={{ __html: svg() }} />
         <div>
           <h2 className="flex items-center gap-2 text-2xl font-extrabold"><QrCode size={24} aria-hidden />Scan to book</h2>

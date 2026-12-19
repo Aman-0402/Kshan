@@ -227,7 +227,7 @@ export default function Hero3D() {
   // The outer box keeps the canvas inside the 1550px content column on very wide screens.
   return (
     <div className="pointer-events-none absolute inset-0 mx-auto hidden max-w-[1550px] md:block" aria-hidden>
-      <div ref={box} className="absolute max-lg:inset-x-0 max-lg:bottom-0 max-lg:h-[22rem] lg:inset-y-0 lg:right-0 lg:w-[60%]" />
+      <div ref={box} className="absolute max-lg:inset-x-0 max-lg:bottom-0 max-lg:h-[26rem] lg:inset-y-0 lg:right-0 lg:w-[60%]" />
     </div>
   );
 }

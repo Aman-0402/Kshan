@@ -99,7 +99,7 @@ export default function App() {
       <main className={page === "home" ? "home3d" : page === "about" ? "about3d" : page === "main" ? "packages3d" : page === "gallery" ? "gallery3d" : page === "contact" ? "contact3d" : undefined}>
         {page === "home" && (
           <>
-            <section className={`hero-photo flex min-h-[70svh] items-center bg-ink py-14 text-white ${show3D ? "max-lg:pb-[24rem]" : ""} [--shade:radial-gradient(ellipse_at_72%_50%,color-mix(in_oklab,var(--color-ink)_55%,transparent),var(--color-ink)_75%),linear-gradient(90deg,var(--color-ink)_20%,color-mix(in_oklab,var(--color-ink)_65%,transparent)_70%,color-mix(in_oklab,var(--color-ink)_40%,transparent))]`}>
+            <section className={`hero-photo flex min-h-[70svh] items-center bg-ink py-14 text-white ${show3D ? "max-lg:pb-[23rem]" : ""} [--shade:radial-gradient(ellipse_at_72%_50%,color-mix(in_oklab,var(--color-ink)_55%,transparent),var(--color-ink)_75%),linear-gradient(90deg,var(--color-ink)_20%,color-mix(in_oklab,var(--color-ink)_65%,transparent)_70%,color-mix(in_oklab,var(--color-ink)_40%,transparent))]`}>
               <img src={photo("hero")} alt="" fetchPriority="high" onError={(e) => e.currentTarget.remove()} />
               {show3D ? <Suspense fallback={null}><Hero3D /></Suspense> : <span className="glint" aria-hidden />}
               <div className="wrap relative">
@@ -157,8 +157,9 @@ export default function App() {
             </section>
 
             <section id="booking" className="wrap scroll-mt-20 pb-14">
-              <form onSubmit={send} className="mx-auto grid max-w-xl gap-4 rounded-lg border border-line bg-white p-5 sm:p-6">
-                <h2 className="font-display text-3xl font-bold">Your booking</h2>
+              <form onSubmit={send} className="mx-auto grid max-w-xl gap-4 rounded-lg border border-line bg-white p-5 sm:p-6 lg:max-w-5xl lg:grid-cols-2 lg:grid-rows-[auto_auto_1fr] lg:items-start lg:gap-x-10">
+                <h2 className="font-display text-3xl font-bold lg:col-span-2">Your booking</h2>
+                <div className="grid gap-4">
                 {list.length === 0 ? (
                   <p className="text-muted">Empty. Set up a shoot above and add it.</p>
                 ) : (
@@ -176,6 +177,8 @@ export default function App() {
                 )}
                 <p className="flex justify-between text-xl font-bold" aria-live="polite"><span>Guide total</span><span>{rupees(listTotal(list))}</span></p>
                 <label className="label">Your name<input className="field" name="name" required maxLength={60} pattern=".*\S.*" autoComplete="name" /></label>
+                </div>
+                <div className="grid gap-4 lg:col-start-2 lg:row-span-2 lg:row-start-2">
                 <div className="label">Pick a free date
                   <DatePicker value={date} invalid={noDate && !date} onChange={(d) => { setDate(d); setNoDate(false); }} />
                   <p className={`text-sm font-normal ${noDate && !date ? "text-[oklch(50%_0.2_27)]" : "text-muted"}`} aria-live="polite">{date ? `Chosen: ${date}` : noDate ? "Pick a date to continue." : "No date chosen yet."}</p>
@@ -183,6 +186,8 @@ export default function App() {
                 <label className="label">Time of day
                   <select className="field" name="slot">{PLACE.slots.map((s) => <option key={s}>{s}</option>)}</select>
                 </label>
+                </div>
+                <div className="grid gap-4">
                 {list.length > 0 && (
                   <div className="grid gap-2 rounded-lg border border-line p-3">
                     <p className="flex justify-between font-bold"><span>Advance to hold the date ({advancePercent}%)</span><span className="tabular-nums">{rupees(advance)}</span></p>
@@ -198,6 +203,7 @@ export default function App() {
                 )}
                 <button type="submit" className="btn btn-solid disabled:cursor-default disabled:opacity-50" disabled={!list.length}><MessageCircle size={18} aria-hidden />Request on WhatsApp</button>
                 <p className="text-sm text-muted">Guide prices only. The studio confirms the price and the date, and the advance holds the date once it does. Payment goes straight to the studio by UPI; this website never takes money and stores nothing.</p>
+                </div>
               </form>
             </section>
           </>

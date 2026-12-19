@@ -73,6 +73,8 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 
 ## Progress
 
+- 2026-12-19: Spacing pass with the Impeccable skill (installed user-wide on the machine, not in this repo): tablet Home hero ring larger with less gap, booking box two columns on wide screens, QR card as wide as the cards above, two-column gallery on phones, step cards with a full thin border.
+
 - 2026-12-19: 21 more CC0 photos (weddings, portraits, family, product, events, newborn). Gallery has filter buttons; the list is `src/gallery-photos.ts`. The Home photo strip uses the new ones. Portrait and family copies are 600px wide (the source site refuses scripted full-size downloads).
 
 - 2026-12-19: Home hero ring: the photo cards now show the photo on the back too (the far side was plain white).
