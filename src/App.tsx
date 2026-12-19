@@ -10,6 +10,7 @@ import { ShootForm, ShootPlanner, rupees, STATS, WORDS, type Item, type Shoot } 
 import { wants3D } from "./wants3d";
 import DatePicker from "./DatePicker";
 import ClientGallery from "./ClientGallery";
+import ReviewsWall from "./ReviewsWall";
 
 const Hero3D = lazy(() => import("./Hero3D"));
 const About3D = lazy(() => import("./About3D"));
@@ -130,6 +131,7 @@ export default function App() {
             <Marquee words={WORDS} />
 
             <Steps title="How a shoot works" steps={[["Plan and book", "Choose the shoot, hours and add-ons, then send your preferred date on WhatsApp."], ["Shoot day", "Arrive at the studio or tell us the venue. We guide you through the poses."], ["Get your photos", "Edited photos come in a private online folder. Albums are printed on request."]]} />
+            <ReviewsWall />
             <Band image="hero" title="Have a date in mind?"><a href="#plan">Plan a shoot</a></Band>
           </>
         )}
