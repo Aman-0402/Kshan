@@ -7,3 +7,13 @@ export function wants3D() {
     return false;
   }
 }
+
+/** Whether a small 3D widget is fine here: WebGL2 and no reduced-motion setting, on any screen size. */
+export function wantsGL() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+  try {
+    return !!document.createElement("canvas").getContext("webgl2");
+  } catch {
+    return false;
+  }
+}

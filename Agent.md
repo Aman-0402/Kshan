@@ -46,6 +46,7 @@ Home hands a plan to the shoots page with `packages/?add=id|hours|addon,addon` (
 | `src/extras.tsx` | `ShootForm` (hours, add-ons, live price), `ShootPlanner` (Home), `Aperture`, stats and marquee words |
 | `src/Loader.tsx`, `src/loader3d.ts` | The 4 second 3D intro: gimbal rings, iris that squeezes and snaps, flash, fly-through. Once per visit (sessionStorage `kshan-intro`), `?intro` forces it, skipped for reduced motion and no WebGL2. Has a Skip button |
 | `src/Hero3D.tsx`, `src/wants3d.ts` | The lazy 3D hero (a ring of eight floating photo prints round a glowing lens) and the check for who gets it (760px and wider, WebGL2, no reduced motion) |
+| `src/Aperture3D.tsx` | Lazy 3D lens iris for the Home planner: nine blades swing open with the hours slider (flat SVG `ApertureFlat` in `extras.tsx` without WebGL2). Reuses `blade()` from `loader3d.ts` |
 | `src/flair.tsx` | Cursor glow, magnetic buttons, click burst, count-up numbers, word marquee |
 | `src/fx.tsx`, `src/fx.css`, `src/sections.tsx` | Reveal and tilt, smooth scroll, steps, FAQ, band, gallery |
 | `src/index.css` | Theme colours (ink, ember, gold), fonts, photo-frame tiles, aperture |
@@ -68,9 +69,11 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 
 - 2026-12-19: Home page, 3D step 1 (one page at a time; About, Shoots, Gallery and Contact come later). New hero in `src/Hero3D.tsx`: a ring of eight framed photo prints (s1 to s8 as textures) floats round a glowing gold lens, bobs, turns with the page scroll, leans to the pointer and lights up with a flash every four seconds, with drifting dust. Replaced the old box camera. Hero backdrop darkened in `App.tsx` so the prints stand out. Still 760px and wider with WebGL2 and no reduced motion; others keep the soft glow.
 
+- 2026-12-19: Home page, 3D step 2 (rest of Home). Planner iris is now a real 3D lens (`Aperture3D.tsx`) that opens as the hours slider moves and leans to the pointer; works on any screen size with WebGL2. CSS 3D in `src/fx.css` under `main.home3d` (Home only): the photo strip has depth with perspective and alternating rows, the What-we-shoot cards tip forward into place on scroll, the planner panel tilts in, and the step numbers flip like coins (spin on hover). `wantsGL()` added to `wants3d.ts`. Home is now done; the next page is About.
+
 ## Still to do
 
-- Home page: more 3D below the hero (what we shoot, planner), then About, Shoots, Gallery and Contact, one page per round.
+- 3D for About, Shoots, Gallery and Contact, one page per round (Home is done).
 - Real studio name, phone number, address, prices and add-ons from the client (`src/site.ts`).
 - The owner's own photos in place of the stock ones (the stock set has few pictures of finished shoots).
 - Accessibility audit, speed budget and uptime monitoring have not been done.

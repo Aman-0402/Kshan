@@ -163,3 +163,19 @@ p, li { text-wrap: pretty; }
 .field:hover { border-color: color-mix(in oklab, currentColor 40%, transparent); }
 .field:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
 .field:user-invalid { border-color: oklch(50% 0.2 27); }
+
+/* Home in 3D (main.home3d). Depth comes from perspective on the parent; reveals tip forward into place. */
+.home3d .strip { perspective: 1100px; padding-block: 1.5rem; }
+.home3d .strip-track { transform-style: preserve-3d; }
+.home3d .strip-track img { transform: rotateY(-16deg) translateZ(30px); box-shadow: 0 1.25rem 2rem -1rem rgb(0 0 0 / 0.45); }
+.home3d .strip-track img:nth-child(even) { transform: rotateY(-16deg) translateZ(-60px) translateY(1rem); }
+.home3d .shoot-grid { perspective: 1400px; }
+.fx .home3d .shoot-grid > li[data-reveal] { transform: rotateX(-28deg) translateY(2.5rem); transform-origin: 50% 0; transition-duration: 0.8s; }
+.fx .home3d .shoot-grid > li[data-reveal].in { transform: none; }
+.home3d .shoot-grid > li { box-shadow: 0 1.5rem 2rem -1.75rem rgb(0 0 0 / 0.5); }
+.fx .home3d .lab[data-reveal] { transform: perspective(1400px) rotateX(10deg) translateY(2rem); transform-origin: 50% 0; transition-duration: 0.9s; }
+.fx .home3d .lab[data-reveal].in { transform: none; }
+.home3d .steps { perspective: 900px; }
+.fx .home3d .steps .step-no { transform: rotateY(-180deg); transition: transform 0.9s cubic-bezier(0.23, 1, 0.32, 1) 0.25s; box-shadow: 0 0.5rem 1rem -0.4rem rgb(0 0 0 / 0.5); }
+.fx .home3d .steps li.in .step-no { transform: none; }
+.home3d .steps li:hover .step-no { transform: rotateY(360deg); transition-delay: 0s; }

@@ -1,7 +1,11 @@
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { lazy, Suspense, useState, type CSSProperties, type ReactNode } from "react";
 import { PLACE } from "./site";
 import { href } from "./nav";
 import { quote } from "./logic.js";
+import { wantsGL } from "./wants3d";
+
+const Aperture3D = lazy(() => import("./Aperture3D"));
+const gl = wantsGL();
 
 export type Shoot = (typeof PLACE.shoots)[number];
 export type Item = { id: string; name: string; hours: number; addons: string[]; addonNames: string[]; price: number };
@@ -49,7 +53,7 @@ export function ShootForm({ shoot, action, onHours }: { shoot: Shoot; action: (i
 }
 
 /** A lens aperture: six blades that turn and open wider the longer the shoot. */
-function Aperture({ level }: { level: number }) {
+function ApertureFlat({ level }: { level: number }) {
   const blades = Array.from({ length: 6 }, (_, i) => i * 60);
   return (
     <svg viewBox="-100 -100 200 200" className="aperture" aria-hidden style={{ "--open": level } as CSSProperties}>
@@ -60,6 +64,12 @@ function Aperture({ level }: { level: number }) {
       <circle r="9" fill="none" stroke="var(--color-gold)" strokeWidth="2" opacity="0.7" />
     </svg>
   );
+}
+
+/** The 3D iris where the browser can draw it, the flat drawing while it loads or without WebGL. */
+function Aperture({ level }: { level: number }) {
+  const flat = <ApertureFlat level={level} />;
+  return gl ? <Suspense fallback={flat}><Aperture3D level={level} /></Suspense> : flat;
 }
 
 /** Home: choose a shoot, set it up, see the price while the aperture opens, then send the plan to the shoots page. */

@@ -76,7 +76,7 @@ export default function App() {
         </nav>
       </header>
 
-      <main>
+      <main className={page === "home" ? "home3d" : undefined}>
         {page === "home" && (
           <>
             <section className="hero-photo flex min-h-[70svh] items-center bg-ink py-14 text-white [--shade:radial-gradient(ellipse_at_72%_50%,color-mix(in_oklab,var(--color-ink)_55%,transparent),var(--color-ink)_75%),linear-gradient(90deg,var(--color-ink)_20%,color-mix(in_oklab,var(--color-ink)_65%,transparent)_70%,color-mix(in_oklab,var(--color-ink)_40%,transparent))]">
@@ -94,7 +94,7 @@ export default function App() {
 
             <section className="wrap py-14">
               <h2 className="title" data-reveal>What we shoot</h2>
-              <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <ul className="shoot-grid mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {PLACE.shoots.map((s) => (
                   <li key={s.id} data-reveal data-tilt className="overflow-hidden rounded-lg border border-line bg-white">
                     <a href={href(`packages/#${s.id}`)} className="block">

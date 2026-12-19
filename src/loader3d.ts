@@ -17,7 +17,7 @@ const ramp = (t: number, a: number, b: number) => ease(clamp((t - a) / (b - a)))
 const N = 9;
 
 /** One iris blade: a strip that pivots at the outer ring. +y points to the centre of the lens. */
-function blade() {
+export function blade() {
   const L = 1.9;
   const W = 0.8;
   const s = new Shape();
