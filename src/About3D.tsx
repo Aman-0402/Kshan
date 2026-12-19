@@ -52,15 +52,21 @@ function build(onReady: () => void) {
     for (let k = 0; k < 6; k++) {
       const x = (k - 2.5) * 0.28;
       for (const y of [CH / 2 + 0.1, -CH / 2 - 0.1]) {
-        const h = new Mesh(holeGeo, hole);
-        h.position.set(x, y, 0.02);
-        g.add(h);
+        for (const z of [0.02, -0.02]) {
+          const h = new Mesh(holeGeo, hole);
+          h.position.set(x, y, z);
+          g.add(h);
+        }
       }
     }
     const mat = new MeshBasicMaterial({ color: 0x222222 });
     const pic = new Mesh(picGeo, mat);
     pic.position.z = 0.03;
-    g.add(pic);
+    // The same picture on the back, turned round so it is not mirrored: the far side of the strand is never blank.
+    const back = pic.clone();
+    back.position.z = -0.03;
+    back.rotation.y = Math.PI;
+    g.add(pic, back);
     const a = i * 0.7;
     g.position.set(Math.sin(a) * RADIUS, (i - (FRAMES - 1) / 2) * 0.5, Math.cos(a) * RADIUS);
     g.rotation.y = a;
