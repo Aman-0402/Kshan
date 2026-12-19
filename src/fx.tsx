@@ -1,5 +1,5 @@
 import Lenis from "lenis";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 
 /** Public files sit under the site's base path on GitHub Pages. */
 export const photo = (name: string) => `${import.meta.env.BASE_URL}photos/${name}.webp`;
@@ -72,9 +72,11 @@ export function Words({ text, from = 0 }: { text: string; from?: number }) {
   return (
     <>
       {text.split(" ").map((w, i, words) => (
-        <span key={i} className="word" style={{ animationDelay: `${(from + i) * 90}ms` }}>
-          {w}{i < words.length - 1 ? " " : ""}
-        </span>
+        // The space sits outside the word, so a long title can wrap on a phone.
+        <Fragment key={i}>
+          <span className="word" style={{ animationDelay: `${(from + i) * 90}ms` }}>{w}</span>
+          {i < words.length - 1 ? " " : ""}
+        </Fragment>
       ))}
     </>
   );

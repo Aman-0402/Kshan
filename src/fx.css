@@ -99,10 +99,7 @@ html.lenis { scroll-behavior: auto; }
 .lb-next { right: 0.5rem; top: 50%; translate: 0 -50%; }
 .lb-close { right: 0.5rem; top: 0.5rem; }
 
-/* Flair: cursor glow, card spotlight, magnetic buttons, word band, count-up stats, floating shapes. */
-.cursor-glow { position: fixed; z-index: 55; left: 0; top: 0; width: 22rem; height: 22rem; border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity 0.4s ease;
-  background: radial-gradient(circle, color-mix(in oklab, var(--accent) 22%, transparent), transparent 65%); mix-blend-mode: multiply; }
-@media (prefers-color-scheme: dark) { .cursor-glow { mix-blend-mode: screen; } }
+/* Flair: card spotlight, magnetic buttons, word band, count-up stats, floating shapes. */
 
 [data-tilt] { position: relative; }
 [data-tilt]::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.3s ease;
@@ -126,9 +123,9 @@ html.lenis { scroll-behavior: auto; }
 
 .marquee { overflow: hidden; padding-block: 1.5rem; }
 .marquee-track { display: flex; width: max-content; gap: 2.5rem; font-size: clamp(3rem, 8vw, 7rem); font-weight: 800; line-height: 1.1; text-transform: uppercase; white-space: nowrap;
-  color: transparent; -webkit-text-stroke: 2px color-mix(in oklab, var(--accent) 70%, transparent); animation: marq 38s linear infinite; }
-.marquee-track.rev { animation-direction: reverse; color: transparent;
-  -webkit-text-stroke-color: color-mix(in oklab, var(--color-ink) 55%, transparent); margin-top: 0.25rem; }
+  color: var(--color-page); -webkit-text-stroke: 4px color-mix(in oklab, var(--accent) 70%, var(--color-page)); paint-order: stroke fill; animation: marq 38s linear infinite; }
+.marquee-track.rev { animation-direction: reverse;
+  -webkit-text-stroke-color: color-mix(in oklab, var(--color-ink) 55%, var(--color-page)); margin-top: 0.25rem; }
 .marquee-track span { display: flex; align-items: center; gap: 2.5rem; }
 .marquee-track i { width: 0.5em; height: 0.5em; border-radius: 50%; background: var(--accent); }
 @keyframes marq { to { transform: translateX(-25%); } }

@@ -20,33 +20,17 @@ function burst(x: number, y: number) {
 }
 
 /**
- * Pointer effects for mouse users: a soft glow that trails the cursor, a spotlight on cards,
+ * Pointer effects for mouse users: a spotlight on cards,
  * buttons that lean towards the pointer and a burst when a button is pressed. Off for reduced motion and touch.
  */
 export function useFlair() {
   useEffect(() => {
     if (calm() || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    const glow = document.createElement("div");
-    glow.className = "cursor-glow";
-    glow.setAttribute("aria-hidden", "true");
-    document.body.append(glow);
-
     document.querySelectorAll<HTMLElement>(".hero-photo .btn, .band-actions a").forEach((b) => b.setAttribute("data-magnet", ""));
 
-    let tx = 0, ty = 0, x = 0, y = 0, raf = 0, magnet: HTMLElement | null = null;
-    const loop = () => {
-      x += (tx - x) * 0.16;
-      y += (ty - y) * 0.16;
-      glow.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-
+    let magnet: HTMLElement | null = null;
     const move = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
-      tx = e.clientX;
-      ty = e.clientY;
-      glow.style.opacity = "1";
       const card = (e.target as Element).closest<HTMLElement>("[data-tilt]");
       if (card) {
         const r = card.getBoundingClientRect();
@@ -61,7 +45,7 @@ export function useFlair() {
         m.style.translate = `${(e.clientX - (r.left + r.width / 2)) * 0.25}px ${(e.clientY - (r.top + r.height / 2)) * 0.35}px`;
       }
     };
-    const leave = () => { glow.style.opacity = "0"; if (magnet) magnet.style.translate = ""; };
+    const leave = () => { if (magnet) magnet.style.translate = ""; };
     const click = (e: MouseEvent) => {
       if ((e.target as Element).closest("button.btn")) burst(e.clientX, e.clientY);
     };
@@ -69,11 +53,9 @@ export function useFlair() {
     document.documentElement.addEventListener("pointerleave", leave);
     addEventListener("click", click);
     return () => {
-      cancelAnimationFrame(raf);
       removeEventListener("pointermove", move);
       document.documentElement.removeEventListener("pointerleave", leave);
       removeEventListener("click", click);
-      glow.remove();
     };
   }, []);
 }
