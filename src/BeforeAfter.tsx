@@ -11,8 +11,8 @@ function Slider({ pair, id }: { pair: Pair; id: string }) {
   return (
     <figure data-reveal className="ba">
       <div className="ba-stage relative aspect-[3/2] select-none overflow-hidden rounded-lg" style={{ "--pos": `${pos}%` } as CSSProperties}>
-        <img src={src(pair.after)} alt={pair.alt} className="ba-img" draggable={false} />
-        <img src={src(pair.before ?? pair.after)} alt="" className={`ba-img ba-top ${sample ? "ba-flat" : ""}`} draggable={false} aria-hidden />
+        <img src={src(pair.after)} alt={pair.alt} loading="lazy" decoding="async" className="ba-img" draggable={false} />
+        <img src={src(pair.before ?? pair.after)} alt="" loading="lazy" decoding="async" className={`ba-img ba-top ${sample ? "ba-flat" : ""}`} draggable={false} aria-hidden />
         <span className="ba-tag left-3">Before</span>
         <span className="ba-tag right-3">After</span>
         <span className="ba-line" aria-hidden><span className="ba-knob">&#8596;</span></span>

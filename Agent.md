@@ -72,6 +72,8 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 
 ## Progress
 
+- 2026-12-19: Lazy loading: the Home planner's 3D lens code is fetched only when the planner is scrolled near (flat drawing until then), and the before-and-after photos load when near. Hero pictures stay eager on purpose.
+
 - 2026-12-19: The six shoot cards (Home and Shoots) had blank colour blocks; each now has its own 3D render that turns with the mouse (with the scroll on touch screens): `src/Turn3D.tsx`, `public/shoots3d/`, scenes in `film/shoots.js` (see `film/README.md`). Also fixed the invisible second row of the word band and a heading-order issue on Shoots. Axe: 0 issues on all five pages at 1280, 390 and 320px. Live Lighthouse mobile speed before this change was 52 to 71: speed is the next job.
 
 - 2026-12-18: added README.md (what the site is, live link, pages).

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState, type CSSProperties, type ReactNode } from "react";
+import { lazy, Suspense, useState, type CSSProperties, type ReactNode, useEffect, useRef } from "react";
 import { PLACE } from "./site";
 import { href } from "./nav";
 import { quote } from "./logic.js";
@@ -66,10 +66,25 @@ function ApertureFlat({ level }: { level: number }) {
   );
 }
 
-/** The 3D iris where the browser can draw it, the flat drawing while it loads or without WebGL. */
+/**
+ * The 3D iris where the browser can draw it, the flat drawing while it loads or without WebGL.
+ * The 3D code is fetched only once the planner is scrolled near.
+ */
 function Aperture({ level }: { level: number }) {
   const flat = <ApertureFlat level={level} />;
-  return gl ? <Suspense fallback={flat}><Aperture3D level={level} /></Suspense> : flat;
+  const box = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    if (!gl || !box.current) return;
+    const seen = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      seen.disconnect();
+      setNear(true);
+    }, { rootMargin: "300px" });
+    seen.observe(box.current);
+    return () => seen.disconnect();
+  }, []);
+  return <div ref={box} className="grid w-full place-items-center">{near ? <Suspense fallback={flat}><Aperture3D level={level} /></Suspense> : flat}</div>;
 }
 
 /** Home: choose a shoot, set it up, see the price while the aperture opens, then send the plan to the shoots page. */
