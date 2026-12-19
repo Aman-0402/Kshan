@@ -178,7 +178,7 @@ p, li { text-wrap: pretty; }
 .home3d .steps { perspective: 900px; }
 .fx .home3d .steps .step-no { transform: rotateY(-180deg); transition: transform 0.9s cubic-bezier(0.23, 1, 0.32, 1) 0.25s; box-shadow: 0 0.5rem 1rem -0.4rem rgb(0 0 0 / 0.5); }
 .fx .home3d .steps li.in .step-no { transform: none; }
-.home3d .steps li:hover .step-no { transform: rotateY(360deg); transition-delay: 0s; }
+.fx .home3d .steps li.in:hover .step-no, .home3d .steps li:hover .step-no { transform: rotateY(360deg); transition-delay: 0s; }
 
 /* About in 3D (main.about3d): the story photos sit in a fanned stack that opens on hover, the questions tip forward into place. */
 .about3d .stack3d { position: relative; perspective: 1200px; transform-style: preserve-3d; padding: 1.5rem 1rem 3rem; }
@@ -220,3 +220,13 @@ p, li { text-wrap: pretty; }
 
 /* Keep the page still behind an open photo viewer (the scrollbar space stays so nothing jumps). */
 html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
+
+/* Contact in 3D (main.contact3d): the three cards tip forward one after another, the icon coin spins up, and each card lifts on hover. */
+.contact3d .cards3d { perspective: 1500px; }
+.fx .contact3d .cards3d > .contact-card[data-reveal] { transform: rotateX(-30deg) translateY(2.5rem); transform-origin: 50% 0; transition-duration: 0.85s; }
+.fx .contact3d .cards3d > .contact-card[data-reveal].in { transform: none; }
+.contact3d .contact-card { box-shadow: 0 1.5rem 2rem -1.75rem rgb(0 0 0 / 0.5); transform-style: preserve-3d; }
+.contact3d .contact-icon { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 999px; background: var(--color-ember); color: #fff; box-shadow: 0 0.6rem 1rem -0.5rem rgb(0 0 0 / 0.5); }
+.fx .contact3d .contact-card .contact-icon { transform: rotateY(-180deg); transition: transform 0.9s cubic-bezier(0.23, 1, 0.32, 1) 0.3s; }
+.fx .contact3d .contact-card.in .contact-icon { transform: none; }
+.fx .contact3d .contact-card.in:hover .contact-icon, .contact3d .contact-card:hover .contact-icon { transform: rotateY(360deg); transition-delay: 0s; }

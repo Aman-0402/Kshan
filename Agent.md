@@ -32,7 +32,7 @@ Separate HTML files, built by Vite (`build.rollupOptions.input` in `vite.config.
 | `/packages/` | Main | 3D drum hero, a card per shoot type with hours and add-ons, plus the booking list with date and time of day that sends on WhatsApp |
 | `/about/` | About | 3D film-strip hero, story with a fanned photo stack, FAQ |
 | `/gallery/` | Gallery | 3D corridor hero, photo wall with lightbox |
-| `/contact/` | Contact | Hours, address, map link, WhatsApp |
+| `/contact/` | Contact | 3D globe hero, three cards (hours, address, WhatsApp) |
 
 Home hands a plan to the shoots page with `packages/?add=id|hours|addon,addon` (read by `shootFromParam`).
 
@@ -50,6 +50,7 @@ Home hands a plan to the shoots page with `packages/?add=id|hours|addon,addon` (
 | `src/About3D.tsx` | Lazy 3D hero for About: twelve film frames wind up a glowing rod between two gold rings, turning with the scroll and leaning to the pointer. Same gate as the Home hero (`wants3D`) |
 | `src/Drum3D.tsx` | Lazy 3D hero for Shoots: a six-sided gold-framed drum with a face per kind of shoot (its colours, name and guide price painted on canvas from `site.ts`), turning with the scroll and leaning to the pointer. Same gate as the Home hero (`wants3D`) |
 | `src/Corridor3D.tsx` | Lazy 3D hero for Gallery: a lit corridor with the site photos framed on both walls, a gold-lined floor and ceiling lamps. It drifts forward by itself, speeds up while you scroll and leans to the pointer. Same gate as the Home hero (`wants3D`) |
+| `src/Globe3D.tsx` | Lazy 3D hero for Contact: a dotted globe (1500 dots, no continents) with a pulsing gold pin at Bokaro's real latitude and longitude (23.67 N, 86.15 E), two orbits with satellites and stars. The globe swings about 55 degrees either side so the pin keeps coming round to face you, turns more with scroll and leans to the pointer. Same gate as the Home hero (`wants3D`) |
 | `src/flair.tsx` | Cursor glow, magnetic buttons, click burst, count-up numbers, word marquee |
 | `src/fx.tsx`, `src/fx.css`, `src/sections.tsx` | Reveal and tilt, smooth scroll, steps, FAQ, band, gallery |
 | `src/index.css` | Theme colours (ink, ember, gold), fonts, photo-frame tiles, aperture |
@@ -88,9 +89,11 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 
 - 2026-12-19: Gallery page check and fixes. Found and fixed: (1) the page scrolled behind an open photo viewer (239px with one wheel flick); now `html:has(dialog[open])` is `overflow: hidden` with a stable scrollbar gutter, and the dialog has `data-lenis-prevent`; scrolling works again after close and the page width does not jump. (2) No swipe in the viewer on phones; `Gallery` in `sections.tsx` now changes photo on a horizontal swipe of more than 50px (touch and pen only, mostly-vertical moves and taps ignored), and the viewer image has `touch-action: pan-y`. (3) The corridor hero gave a speed rush when you scrolled back up to the top, because the scroll position was stale while it was off screen; it is now kept current. Checked: focus returns to the photo button after Escape, backdrop click closes, phone viewer buttons are 48px and in reach (iPhone 13 size), widths 320 to 2560 with no sideways scroll, reduced motion. Smoothness on a real GPU is still unjudged.
 
+- 2026-12-19: Contact page in 3D (all five pages now have 3D). New hero `src/Globe3D.tsx` (see the file map). The three info blocks are now cards (`.contact-card` in `App.tsx`) that tip forward into place on scroll, with a round icon (clock, pin, chat) that flips in like a coin and spins on hover, CSS under `main.contact3d` in `fx.css`. Also fixed a bug from the Home round: the hover spin on the Home step numbers never ran, because the `.in` reveal rule out-ranked the hover rule; both hover rules now out-rank it (tested: the spin is under way 350 ms after hovering). Tested in a browser: the pin swings -0.95 to +0.95 rad (as coded), scroll adds 0.003 rad a pixel (0.356 at 120px, exact), mouse lean -0.19 to +0.18, all three cards reveal, the Maps link (query from `site.ts`) and WhatsApp link are right, widths 320 to 2560 (no sideways scroll, no errors), reduced motion (no canvas, cards visible). Smoothness on a real GPU is still unjudged.
+
 ## Still to do
 
-- 3D for Contact (the last page), then a full check of the site on a real device (Home, About, Shoots and Gallery are done).
+- Open the whole site on a real phone and a real desktop GPU: smoothness of the 3D heroes and the intro has only been measured in software WebGL (about 30 fps). All five pages have 3D now.
 - Real studio name, phone number, address, prices and add-ons from the client (`src/site.ts`).
 - The owner's own photos in place of the stock ones (the stock set has few pictures of finished shoots).
 - Accessibility audit, speed budget and uptime monitoring have not been done.

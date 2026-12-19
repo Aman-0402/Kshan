@@ -1,5 +1,5 @@
 import { lazy, Suspense, useState, type CSSProperties, type FormEvent } from "react";
-import { Camera, MapPin, MessageCircle, Phone, X } from "lucide-react";
+import { Camera, Clock, MapPin, MessageCircle, Phone, X } from "lucide-react";
 import { addShoot, bookingMessage, listTotal, removeShoot, shootFromParam, today, whatsappUrl } from "./logic.js";
 import { DEVELOPER, PLACE } from "./site";
 import { photo, Pic, PhotoStrip, useFx, Words } from "./fx";
@@ -13,6 +13,7 @@ const Hero3D = lazy(() => import("./Hero3D"));
 const About3D = lazy(() => import("./About3D"));
 const Drum3D = lazy(() => import("./Drum3D"));
 const Corridor3D = lazy(() => import("./Corridor3D"));
+const Globe3D = lazy(() => import("./Globe3D"));
 
 const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PLACE.mapQuery)}`;
 const hello = whatsappUrl(PLACE.phone, `Hello ${PLACE.name}, I have a question about a photo shoot.`);
@@ -42,7 +43,7 @@ function Card({ shoot, onAdd }: { shoot: Shoot; onAdd: (item: Item) => void }) {
 export default function App() {
   useFx();
   useFlair();
-  const [show3D] = useState(() => (page === "home" || page === "about" || page === "main" || page === "gallery") && wants3D());
+  const [show3D] = useState(() => (page === "home" || page === "about" || page === "main" || page === "gallery" || page === "contact") && wants3D());
   const [list, setList] = useState<Item[]>(startList);
   const count = list.length;
 
@@ -79,7 +80,7 @@ export default function App() {
         </nav>
       </header>
 
-      <main className={page === "home" ? "home3d" : page === "about" ? "about3d" : page === "main" ? "packages3d" : page === "gallery" ? "gallery3d" : undefined}>
+      <main className={page === "home" ? "home3d" : page === "about" ? "about3d" : page === "main" ? "packages3d" : page === "gallery" ? "gallery3d" : page === "contact" ? "contact3d" : undefined}>
         {page === "home" && (
           <>
             <section className={`hero-photo flex min-h-[70svh] items-center bg-ink py-14 text-white ${show3D ? "max-lg:pb-[24rem]" : ""} [--shade:radial-gradient(ellipse_at_72%_50%,color-mix(in_oklab,var(--color-ink)_55%,transparent),var(--color-ink)_75%),linear-gradient(90deg,var(--color-ink)_20%,color-mix(in_oklab,var(--color-ink)_65%,transparent)_70%,color-mix(in_oklab,var(--color-ink)_40%,transparent))]`}>
@@ -211,19 +212,29 @@ export default function App() {
 
         {page === "contact" && (
           <>
-            <Head title="Contact" text="Visit the studio or ask on WhatsApp." image="s5" />
-            <section className="wrap grid gap-8 py-14 md:grid-cols-3">
-              <div data-reveal>
-                <h2 className="text-2xl font-extrabold">Hours</h2>
+            <section className={`hero-photo flex min-h-[44svh] items-center bg-ink py-12 text-white ${show3D ? "max-lg:pb-[28rem] lg:min-h-[34rem]" : ""} [--shade:radial-gradient(ellipse_at_75%_50%,color-mix(in_oklab,var(--color-ink)_55%,transparent),var(--color-ink)_75%),linear-gradient(90deg,var(--color-ink)_20%,color-mix(in_oklab,var(--color-ink)_65%,transparent)_70%,color-mix(in_oklab,var(--color-ink)_40%,transparent))]`}>
+              <img src={photo("s5")} alt="" fetchPriority="high" />
+              {show3D && <Suspense fallback={null}><Globe3D /></Suspense>}
+              <div className="wrap relative">
+                <h1 className="font-display text-5xl font-bold leading-tight md:text-7xl"><Words text="Contact" /></h1>
+                <p className="mt-3 max-w-xl text-lg text-white/85">Visit the studio or ask on WhatsApp.</p>
+              </div>
+            </section>
+            <section className="cards3d wrap grid gap-5 py-14 md:grid-cols-3">
+              <div data-reveal data-tilt className="contact-card rounded-lg border border-line bg-white p-6">
+                <span className="contact-icon" aria-hidden><Clock size={22} /></span>
+                <h2 className="mt-4 text-2xl font-extrabold">Hours</h2>
                 <p className="mt-2 text-lg">{PLACE.hoursText}</p>
               </div>
-              <div data-reveal>
-                <h2 className="text-2xl font-extrabold">Studio</h2>
+              <div data-reveal data-tilt className="contact-card rounded-lg border border-line bg-white p-6">
+                <span className="contact-icon" aria-hidden><MapPin size={22} /></span>
+                <h2 className="mt-4 text-2xl font-extrabold">Studio</h2>
                 <p className="mt-2 text-lg text-muted">{PLACE.address}</p>
                 <a className="btn mt-4" href={directions} target="_blank" rel="noreferrer"><MapPin size={18} aria-hidden />Open in Google Maps</a>
               </div>
-              <div data-reveal>
-                <h2 className="text-2xl font-extrabold">Ask us</h2>
+              <div data-reveal data-tilt className="contact-card rounded-lg border border-line bg-white p-6">
+                <span className="contact-icon" aria-hidden><MessageCircle size={22} /></span>
+                <h2 className="mt-4 text-2xl font-extrabold">Ask us</h2>
                 <p className="mt-2 text-lg text-muted">Dates, packages, venues or a custom shoot.</p>
                 <a className="btn btn-solid mt-4" href={hello} target="_blank" rel="noreferrer"><MessageCircle size={18} aria-hidden />WhatsApp</a>
               </div>
