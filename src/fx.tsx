@@ -10,6 +10,14 @@ export const photo = (name: string) => `${import.meta.env.BASE_URL}photos/${name
  */
 export function useFx() {
   useEffect(() => {
+    // The pages are drawn by React after load, so the browser found no target for a #link in the address. Jump to it now.
+    const target = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    if (target) {
+      target.scrollIntoView({ behavior: "instant" });
+      const y = scrollY;
+      // Fonts and photos can nudge the layout; settle once more unless the visitor has already scrolled away.
+      setTimeout(() => scrollY === y && target.scrollIntoView({ behavior: "instant" }), 500);
+    }
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     // Smooth wheel scrolling (github.com/darkroomengineering/lenis, MIT). Touch scrolling stays native.
     const lenis = new Lenis({ autoRaf: true, anchors: true });

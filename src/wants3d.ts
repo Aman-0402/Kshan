@@ -1,6 +1,6 @@
-/** Whether this visitor should get the 3D hero: a roomy screen, WebGL, and no reduced-motion setting. */
+/** Whether this visitor should get the 3D hero: a roomy screen (768px, the same breakpoint the canvases use to show), WebGL, and no reduced-motion setting. */
 export function wants3D() {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !matchMedia("(min-width: 760px)").matches) return false;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !matchMedia("(min-width: 768px)").matches) return false;
   try {
     return !!document.createElement("canvas").getContext("webgl2");
   } catch {
