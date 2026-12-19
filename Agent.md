@@ -73,6 +73,8 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 
 ## Progress
 
+- 2026-12-20: Home hero: the photo ring no longer covers the headline on 1024 to 1535px screens.
+
 - 2026-12-19: About hero: film frames now show the picture and sprocket holes on the back too.
 
 - 2026-12-19: Spacing pass with the Impeccable skill (installed user-wide on the machine, not in this repo): tablet Home hero ring larger with less gap, booking box two columns on wide screens, QR card as wide as the cards above, two-column gallery on phones, step cards with a full thin border.
