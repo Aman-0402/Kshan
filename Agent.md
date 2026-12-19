@@ -76,6 +76,8 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 
 - 2026-12-19: About page in 3D (About only; Shoots, Gallery and Contact still to do). New hero `src/About3D.tsx`: a spiral of film frames (with sprocket holes and s1 to s8 as pictures) round a glowing rod, between two spinning gold rings, with dust. The story photo is now a fanned stack of three prints that opens on hover (CSS 3D in `fx.css` under `main.about3d`), and the questions tip forward into place on scroll. Hero is inline in `App.tsx` for About (the shared `Head` is unchanged for the other pages). Checked in a browser at 1440, 900 and 390px: no sideways scroll, no console errors; at 760 to 1023px the spiral sits in its own band under the title. Not seen in motion: the scroll turn. Phones under 760px keep the plain photo hero.
 
+- 2026-12-19: About page, live test (no code change needed). Measured in a real browser with a temporary probe (removed): scroll turn works (150px of scroll turns the spiral 0.585 rad, exactly 0.004 per px, and it eases back at the top); mouse lean works (spiral yaw -0.23 with the pointer far left, +0.22 far right); the photo stack fans out on hover on all three cards and returns on leave; the questions reveal on scroll and open on click. Reduced motion: no canvas, all content visible. Phones: plain hero, no sideways scroll. Not checked by eye in motion: the smoothness of the animations.
+
 ## Still to do
 
 - 3D for Shoots, Gallery and Contact, one page per round (Home and About are done).
