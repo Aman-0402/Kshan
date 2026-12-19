@@ -207,3 +207,13 @@ p, li { text-wrap: pretty; }
 .packages3d #booking form { perspective: 1200px; box-shadow: 0 2rem 2.5rem -2rem rgb(0 0 0 / 0.5); }
 .packages3d #booking li { animation: line-in 0.6s cubic-bezier(0.23, 1, 0.32, 1) backwards; transform-origin: 50% 0; }
 @keyframes line-in { from { transform: perspective(700px) rotateX(-80deg); opacity: 0; } }
+
+/* Gallery in 3D (main.gallery3d): photos swing in from the side like panels on a wall, lift on hover; the viewer opens with a turn. */
+.gallery3d .gallery { perspective: 1600px; }
+.fx .gallery3d .gallery li[data-reveal] { transform: rotateY(-32deg) translateZ(-90px) translateY(1.5rem); transform-origin: 0 50%; transition-duration: 0.9s; }
+.fx .gallery3d .gallery li:nth-child(even)[data-reveal] { transform: rotateY(32deg) translateZ(-90px) translateY(1.5rem); transform-origin: 100% 50%; }
+.fx .gallery3d .gallery li[data-reveal].in { transform: none; }
+.gallery3d .gallery button { box-shadow: 0 1.25rem 1.5rem -1.25rem rgb(0 0 0 / 0.55); transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.5s ease; }
+.gallery3d .gallery button:hover, .gallery3d .gallery button:focus-visible { transform: translateY(-6px) rotateX(3deg) scale(1.02); box-shadow: 0 2rem 2.25rem -1.25rem rgb(0 0 0 / 0.6); }
+.gallery3d .lightbox[open] img { animation: lb-turn 0.7s cubic-bezier(0.23, 1, 0.32, 1); }
+@keyframes lb-turn { from { transform: perspective(1400px) rotateY(-40deg) scale(0.88); opacity: 0; } }

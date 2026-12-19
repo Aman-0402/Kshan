@@ -12,6 +12,7 @@ import { wants3D } from "./wants3d";
 const Hero3D = lazy(() => import("./Hero3D"));
 const About3D = lazy(() => import("./About3D"));
 const Drum3D = lazy(() => import("./Drum3D"));
+const Corridor3D = lazy(() => import("./Corridor3D"));
 
 const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PLACE.mapQuery)}`;
 const hello = whatsappUrl(PLACE.phone, `Hello ${PLACE.name}, I have a question about a photo shoot.`);
@@ -41,7 +42,7 @@ function Card({ shoot, onAdd }: { shoot: Shoot; onAdd: (item: Item) => void }) {
 export default function App() {
   useFx();
   useFlair();
-  const [show3D] = useState(() => (page === "home" || page === "about" || page === "main") && wants3D());
+  const [show3D] = useState(() => (page === "home" || page === "about" || page === "main" || page === "gallery") && wants3D());
   const [list, setList] = useState<Item[]>(startList);
   const count = list.length;
 
@@ -78,7 +79,7 @@ export default function App() {
         </nav>
       </header>
 
-      <main className={page === "home" ? "home3d" : page === "about" ? "about3d" : page === "main" ? "packages3d" : undefined}>
+      <main className={page === "home" ? "home3d" : page === "about" ? "about3d" : page === "main" ? "packages3d" : page === "gallery" ? "gallery3d" : undefined}>
         {page === "home" && (
           <>
             <section className={`hero-photo flex min-h-[70svh] items-center bg-ink py-14 text-white ${show3D ? "max-lg:pb-[24rem]" : ""} [--shade:radial-gradient(ellipse_at_72%_50%,color-mix(in_oklab,var(--color-ink)_55%,transparent),var(--color-ink)_75%),linear-gradient(90deg,var(--color-ink)_20%,color-mix(in_oklab,var(--color-ink)_65%,transparent)_70%,color-mix(in_oklab,var(--color-ink)_40%,transparent))]`}>
@@ -196,7 +197,14 @@ export default function App() {
 
         {page === "gallery" && (
           <>
-            <Head title="Gallery" text="Light, lenses and places we love." image="s6" />
+            <section className={`hero-photo flex min-h-[44svh] items-center bg-ink py-12 text-white ${show3D ? "max-lg:pb-[28rem] lg:min-h-[34rem]" : ""} [--shade:linear-gradient(90deg,var(--color-ink)_20%,color-mix(in_oklab,var(--color-ink)_65%,transparent)_70%,color-mix(in_oklab,var(--color-ink)_40%,transparent))]`}>
+              <img src={photo("s6")} alt="" fetchPriority="high" />
+              {show3D && <Suspense fallback={null}><Corridor3D /></Suspense>}
+              <div className="wrap relative">
+                <h1 className="font-display text-5xl font-bold leading-tight md:text-7xl"><Words text="Gallery" /></h1>
+                <p className="mt-3 max-w-xl text-lg text-white/85">Light, lenses and places we love.</p>
+              </div>
+            </section>
             <Gallery names={["hero", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8"]} />
           </>
         )}

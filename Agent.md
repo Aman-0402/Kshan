@@ -31,7 +31,7 @@ Separate HTML files, built by Vite (`build.rollupOptions.input` in `vite.config.
 | `/` | Home | Hero with a 3D photo-print carousel round a lens (a soft glow without 3D), photo strip, what we shoot, counted numbers, shoot planner with a lens aperture, word band, steps, closing band |
 | `/packages/` | Main | 3D drum hero, a card per shoot type with hours and add-ons, plus the booking list with date and time of day that sends on WhatsApp |
 | `/about/` | About | 3D film-strip hero, story with a fanned photo stack, FAQ |
-| `/gallery/` | Gallery | Photo grid with lightbox |
+| `/gallery/` | Gallery | 3D corridor hero, photo wall with lightbox |
 | `/contact/` | Contact | Hours, address, map link, WhatsApp |
 
 Home hands a plan to the shoots page with `packages/?add=id|hours|addon,addon` (read by `shootFromParam`).
@@ -49,6 +49,7 @@ Home hands a plan to the shoots page with `packages/?add=id|hours|addon,addon` (
 | `src/Aperture3D.tsx` | Lazy 3D lens iris for the Home planner: twelve slim blades swing open with the hours slider (flat SVG `ApertureFlat` in `extras.tsx` without WebGL2). Slim curved blades of its own (`slimBlade`) |
 | `src/About3D.tsx` | Lazy 3D hero for About: twelve film frames wind up a glowing rod between two gold rings, turning with the scroll and leaning to the pointer. Same gate as the Home hero (`wants3D`) |
 | `src/Drum3D.tsx` | Lazy 3D hero for Shoots: a six-sided gold-framed drum with a face per kind of shoot (its colours, name and guide price painted on canvas from `site.ts`), turning with the scroll and leaning to the pointer. Same gate as the Home hero (`wants3D`) |
+| `src/Corridor3D.tsx` | Lazy 3D hero for Gallery: a lit corridor with the site photos framed on both walls, a gold-lined floor and ceiling lamps. It drifts forward by itself, speeds up while you scroll and leans to the pointer. Same gate as the Home hero (`wants3D`) |
 | `src/flair.tsx` | Cursor glow, magnetic buttons, click burst, count-up numbers, word marquee |
 | `src/fx.tsx`, `src/fx.css`, `src/sections.tsx` | Reveal and tilt, smooth scroll, steps, FAQ, band, gallery |
 | `src/index.css` | Theme colours (ink, ember, gold), fonts, photo-frame tiles, aperture |
@@ -83,9 +84,11 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 
 - 2026-12-19: Shoots page check and fixes (also helped every page). Found and fixed: (1) a #link in the address never scrolled anywhere, because pages are drawn by React after load; this broke the Home cards that link to one shoot (`packages/#family`) and the planner's landing on `#booking`. `useFx` in `fx.tsx` now jumps to the target after mount (instant, settles once more after 0.5 s). (2) At 760 to 767px the 3D check said yes but the canvas is hidden below 768px, which left a blank 24 to 28rem band in the Home, About and Shoots heroes; `wants3D()` now uses 768px. (3) On screens wider than 1550px the 3D canvas sat at the far edge of the screen outside the content column; all three heroes (`Hero3D`, `About3D`, `Drum3D`) now keep the canvas inside a centred 1550px box. Checked in a browser: widths 320, 390, 767, 768, 1023, 1024, 1440, 1920 and 2560 (no sideways scroll, no errors), reduced motion (no canvas, cards visible), the Home to Shoots handoff (`?add=portrait|3|album,look` gives one line, Rs 6,900), keyboard focus order, hash jumps. Frame rate in software WebGL is about 30 fps; a real GPU was not available, so smoothness on real devices is still unjudged.
 
+- 2026-12-19: Gallery page in 3D (Gallery only; Contact still to do). New hero `src/Corridor3D.tsx`: a corridor of framed photos (the nine site photos) on both walls with fog, a floor with gold lines and ceiling lamps; frames loop endlessly, it drifts at 0.8 units a second, speeds up with scroll and leans to the pointer. Canvas is opaque and edge-masked so it blends into the hero, and sits inside the 1550px column. CSS 3D in `fx.css` under `main.gallery3d`: photos swing in on the wall from alternate sides, lift and tilt on hover or keyboard focus, and the lightbox photo turns in. Hero is inline in `App.tsx`. Tested in a browser: drift speed 0.81 a second, scroll boost 0.44 settling to 0, lean (camera x -0.49 to +0.49), all 9 photos reveal, hover lift, lightbox next, previous and Escape, widths 320, 390, 767, 768, 1024, 1920 and 2560 (no sideways scroll, no errors), reduced motion (no canvas, photos visible). Smoothness on a real GPU is still unjudged.
+
 ## Still to do
 
-- 3D for Gallery and Contact, one page per round (Home, About and Shoots are done).
+- 3D for Contact (the last page), then a full check of the site on a real device (Home, About, Shoots and Gallery are done).
 - Real studio name, phone number, address, prices and add-ons from the client (`src/site.ts`).
 - The owner's own photos in place of the stock ones (the stock set has few pictures of finished shoots).
 - Accessibility audit, speed budget and uptime monitoring have not been done.
