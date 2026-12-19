@@ -26,6 +26,45 @@ export const today = (now = new Date()) => {
   return `${now.getFullYear()}-${p(now.getMonth() + 1)}-${p(now.getDate())}`;
 };
 
+const pad = (n) => String(n).padStart(2, "0");
+export const isoDate = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`;
+
+/**
+ * Weeks of a month for a calendar grid: 7 cells a row, null for blanks, Monday first. m is 0 to 11.
+ * @returns {({ day: number, iso: string, weekday: number } | null)[]}
+ */
+export function monthGrid(y, m) {
+  const lead = (new Date(y, m, 1).getDay() + 6) % 7;
+  const days = new Date(y, m + 1, 0).getDate();
+  const cells = Array.from({ length: lead }, () => null);
+  for (let d = 1; d <= days; d++) cells.push({ day: d, iso: isoDate(y, m, d), weekday: new Date(y, m, d).getDay() });
+  while (cells.length % 7) cells.push(null);
+  return cells;
+}
+
+/**
+ * Why a day cannot be booked, or "" when it is free.
+ * rules: { leadDays, maxDays, closedWeekdays (0 = Sunday), blocked: ["yyyy-mm-dd"] }
+ */
+export function dayStatus(iso, rules, now = new Date()) {
+  const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const [y, m, d] = iso.split("-").map(Number);
+  const date = new Date(y, m - 1, d);
+  const ahead = Math.round((date - start) / 86400000);
+  if (ahead < rules.leadDays) return "past";
+  if (ahead > rules.maxDays) return "far";
+  if (rules.closedWeekdays.includes(date.getDay())) return "closed";
+  if (rules.blocked.includes(iso)) return "booked";
+  return "";
+}
+
+/** The advance, rounded up to a whole rupee. */
+export const advanceAmount = (total, percent) => Math.ceil((total * percent) / 100);
+
+/** UPI deep link that opens a payment app with the studio's id and the amount filled in. */
+export const upiLink = (upiId, name, amount, note) =>
+  `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(name)}&am=${amount}&cu=INR&tn=${encodeURIComponent(note)}`;
+
 export const bookingMessage = (place, list, details) =>
   [
     `Shoot enquiry for ${place}`,
@@ -33,6 +72,7 @@ export const bookingMessage = (place, list, details) =>
     `Preferred date: ${details.date}, ${details.slot.toLowerCase()}`,
     ...list.map((s) => `- ${s.name}, ${s.hours} ${s.hours === 1 ? "hour" : "hours"}${s.addons.length ? `, with ${s.addonNames.join(", ")}` : ""} (about Rs ${s.price})`),
     `Guide total: Rs ${listTotal(list)}`,
+    ...(details.advance ? [`Advance of Rs ${details.advance} ${details.paid ? "paid by UPI. Please check your account and confirm." : "to be paid once you confirm."}`] : []),
     "Please confirm the price and whether the date is free.",
   ].join("\n");
 

@@ -24,6 +24,15 @@ export const PLACE = {
     { id: "travel", name: "Travel outside the city", price: 1500 },
   ],
   slots: ["Morning", "Afternoon", "Evening"],
+  // Dates and the advance. Days the studio is full go in public/availability.json (dates only).
+  booking: {
+    leadDays: 2, // earliest day a client can pick, counted from today
+    maxDays: 365, // furthest day ahead
+    closedWeekdays: [0], // 0 = Sunday
+    advancePercent: 20, // small advance, as a share of the guide total
+    // The studio's own UPI id (like name@bank). Empty keeps online payment switched off and the page only shows the advance.
+    upiId: "",
+  },
 };
 
 export const DEVELOPER = { name: "Aman Raj", phone: "9852104967" };

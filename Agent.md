@@ -7,7 +7,7 @@ Read this first, then open only the files your task touches.
 1. **Commit and push to `origin/main` after every change**, without waiting to be asked.
 2. **No co-author.** No `Co-Authored-By` line or any other co-author or tool attribution in commits.
 3. Add an entry to "Progress" below with every change, and keep "Still to do" current.
-4. Keep `noindex`. No real business's name, prices or photos, no invented reviews or ratings. No online payment.
+4. Keep `noindex`. No real business's name, prices or photos, no invented reviews or ratings. No payment taken on the site: the only money step is a UPI link to the studio's own UPI id (`booking.upiId` in `site.ts`, empty by default), no gateway, no card data.
 5. This repository is public: no lead data, no secrets.
 6. Respect `prefers-reduced-motion`. Keep the page free of sideways scroll from 320px to 2560px.
 7. Content width is at most 1550px (`wrap` in `src/index.css`).
@@ -44,6 +44,7 @@ Home hands a plan to the shoots page with `packages/?add=id|hours|addon,addon` (
 | `src/logic.js` | Quote, booking list, WhatsApp message, address parsing. Tested in `test/`. |
 | `src/App.tsx` | All five pages plus header, footer and phone bar. `page` decides which one renders. |
 | `src/extras.tsx` | `ShootForm` (hours, add-ons, live price), `ShootPlanner` (Home), `Aperture`, stats and marquee words |
+| `src/DatePicker.tsx` | Month calendar on Shoots (3D tip-in on month change, picked day rises). Reads `public/availability.json` (dates the studio is full) with no-cache; falls back to all free if it cannot load |
 | `src/Loader.tsx`, `src/loader3d.ts` | The 4 second 3D intro: gimbal rings, iris that squeezes and snaps, flash, fly-through. Once per visit (sessionStorage `kshan-intro`), `?intro` forces it, skipped for reduced motion and no WebGL2. Has a Skip button |
 | `src/Hero3D.tsx`, `src/wants3d.ts` | The lazy 3D hero (a ring of eight floating photo prints round a glowing lens) and the check for who gets it (768px and wider, WebGL2, no reduced motion) |
 | `src/Aperture3D.tsx` | Lazy 3D lens iris for the Home planner: twelve slim blades swing open with the hours slider (flat SVG `ApertureFlat` in `extras.tsx` without WebGL2). Slim curved blades of its own (`slimBlade`) |
@@ -91,9 +92,12 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 
 - 2026-12-19: Contact page in 3D (all five pages now have 3D). New hero `src/Globe3D.tsx` (see the file map). The three info blocks are now cards (`.contact-card` in `App.tsx`) that tip forward into place on scroll, with a round icon (clock, pin, chat) that flips in like a coin and spins on hover, CSS under `main.contact3d` in `fx.css`. Also fixed a bug from the Home round: the hover spin on the Home step numbers never ran, because the `.in` reveal rule out-ranked the hover rule; both hover rules now out-rank it (tested: the spin is under way 350 ms after hovering). Tested in a browser: the pin swings -0.95 to +0.95 rad (as coded), scroll adds 0.003 rad a pixel (0.356 at 120px, exact), mouse lean -0.19 to +0.18, all three cards reveal, the Maps link (query from `site.ts`) and WhatsApp link are right, widths 320 to 2560 (no sideways scroll, no errors), reduced motion (no canvas, cards visible). Smoothness on a real GPU is still unjudged.
 
+- 2026-12-19: Feature 1, booking with dates and an advance (Shoots page). The date field is now a calendar (`DatePicker.tsx`): past days, days too soon (`leadDays` 2), Sundays (`closedWeekdays`), and dates listed in `public/availability.json` cannot be picked. The booking form shows the advance (`advancePercent` 20% of the guide total). With a studio UPI id in `site.ts` (`booking.upiId`) it shows a Pay advance by UPI button (`upi://pay` link) and an I have paid box that goes into the WhatsApp message; empty (default) it only shows the amount. Helpers `monthGrid`, `dayStatus`, `advanceAmount`, `upiLink` in `logic.js` with tests (10 pass). Rule 4 changed from No online payment to the UPI-only wording. Checked in a browser at 1440, 390, 320 (no sideways scroll, blocked/closed/past days disabled, missing date shows an error, message carries the advance, UPI link correct with a temporary id, removed). Honest limit: a static site cannot see a payment or share a live calendar, so the studio checks its UPI app and edits `availability.json` by hand.
+
 ## Still to do
 
 - Open the whole site on a real phone and a real desktop GPU: smoothness of the 3D heroes and the intro has only been measured in software WebGL (about 30 fps). All five pages have 3D now.
+- Real booking needs (Feature 1 beyond this): a small backend for live availability and payment confirmation, e.g. Supabase or Firebase plus a gateway such as Razorpay; Aman must create those accounts and keys. Also the studio's own UPI id in `site.ts`.
 - Real studio name, phone number, address, prices and add-ons from the client (`src/site.ts`).
 - The owner's own photos in place of the stock ones (the stock set has few pictures of finished shoots).
 - Accessibility audit, speed budget and uptime monitoring have not been done.

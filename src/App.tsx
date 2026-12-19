@@ -1,6 +1,6 @@
 import { lazy, Suspense, useState, type CSSProperties, type FormEvent } from "react";
 import { Camera, Clock, MapPin, MessageCircle, Phone, X } from "lucide-react";
-import { addShoot, bookingMessage, listTotal, removeShoot, shootFromParam, today, whatsappUrl } from "./logic.js";
+import { addShoot, advanceAmount, bookingMessage, listTotal, removeShoot, shootFromParam, upiLink, whatsappUrl } from "./logic.js";
 import { DEVELOPER, PLACE } from "./site";
 import { photo, Pic, PhotoStrip, useFx, Words } from "./fx";
 import { Band, Faq, Gallery, Steps } from "./sections";
@@ -8,6 +8,7 @@ import { href, page } from "./nav";
 import { Marquee, Stats, useFlair } from "./flair";
 import { ShootForm, ShootPlanner, rupees, STATS, WORDS, type Item, type Shoot } from "./extras";
 import { wants3D } from "./wants3d";
+import DatePicker from "./DatePicker";
 
 const Hero3D = lazy(() => import("./Hero3D"));
 const About3D = lazy(() => import("./About3D"));
@@ -46,11 +47,21 @@ export default function App() {
   const [show3D] = useState(() => (page === "home" || page === "about" || page === "main" || page === "gallery" || page === "contact") && wants3D());
   const [list, setList] = useState<Item[]>(startList);
   const count = list.length;
+  const [date, setDate] = useState("");
+  const [noDate, setNoDate] = useState(false);
+  const [paid, setPaid] = useState(false);
+  const { advancePercent, upiId } = PLACE.booking;
+  const advance = advanceAmount(listTotal(list), advancePercent);
 
   const send = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (!date) {
+      setNoDate(true);
+      document.getElementById("date-picker")?.focus();
+      return;
+    }
     const f = new FormData(e.currentTarget);
-    const details = { name: String(f.get("name")), date: String(f.get("date")), slot: String(f.get("slot")) };
+    const details = { name: String(f.get("name")), date, slot: String(f.get("slot")), advance, paid: !!upiId && paid };
     if (list.length) window.open(whatsappUrl(PLACE.phone, bookingMessage(PLACE.name, list, details)), "_blank", "noopener");
   };
 
@@ -158,14 +169,28 @@ export default function App() {
                 )}
                 <p className="flex justify-between text-xl font-bold" aria-live="polite"><span>Guide total</span><span>{rupees(listTotal(list))}</span></p>
                 <label className="label">Your name<input className="field" name="name" required maxLength={60} pattern=".*\S.*" autoComplete="name" /></label>
-                <div className="grid grid-cols-2 gap-3">
-                  <label className="label">Preferred date<input className="field" type="date" name="date" required min={today()} /></label>
-                  <label className="label">Time of day
-                    <select className="field" name="slot">{PLACE.slots.map((s) => <option key={s}>{s}</option>)}</select>
-                  </label>
+                <div className="label">Pick a free date
+                  <DatePicker value={date} invalid={noDate && !date} onChange={(d) => { setDate(d); setNoDate(false); }} />
+                  <p className={`text-sm font-normal ${noDate && !date ? "text-[oklch(50%_0.2_27)]" : "text-muted"}`} aria-live="polite">{date ? `Chosen: ${date}` : noDate ? "Pick a date to continue." : "No date chosen yet."}</p>
                 </div>
+                <label className="label">Time of day
+                  <select className="field" name="slot">{PLACE.slots.map((s) => <option key={s}>{s}</option>)}</select>
+                </label>
+                {list.length > 0 && (
+                  <div className="grid gap-2 rounded-lg border border-line p-3">
+                    <p className="flex justify-between font-bold"><span>Advance to hold the date ({advancePercent}%)</span><span className="tabular-nums">{rupees(advance)}</span></p>
+                    {upiId ? (
+                      <>
+                        <a className="btn" href={upiLink(upiId, PLACE.name, advance, `${PLACE.name} advance${date ? ` ${date}` : ""}`)}>Pay advance by UPI</a>
+                        <label className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" className="size-5" checked={paid} onChange={(e) => setPaid(e.target.checked)} />I have paid the advance</label>
+                      </>
+                    ) : (
+                      <p className="text-sm text-muted">The studio shares how to pay the advance when it confirms the date.</p>
+                    )}
+                  </div>
+                )}
                 <button type="submit" className="btn btn-solid disabled:cursor-default disabled:opacity-50" disabled={!list.length}><MessageCircle size={18} aria-hidden />Request on WhatsApp</button>
-                <p className="text-sm text-muted">Guide prices only; the studio confirms the price and whether the date is free. No online payment. This website stores nothing.</p>
+                <p className="text-sm text-muted">Guide prices only. The studio confirms the price and the date, and the advance holds the date once it does. Payment goes straight to the studio by UPI; this website never takes money and stores nothing.</p>
               </form>
             </section>
           </>

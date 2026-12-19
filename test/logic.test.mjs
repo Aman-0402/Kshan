@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { addShoot, bookingMessage, listTotal, quote, removeShoot, shootFromParam, today } from "../src/logic.js";
+import { addShoot, advanceAmount, bookingMessage, dayStatus, monthGrid, upiLink, listTotal, quote, removeShoot, shootFromParam, today } from "../src/logic.js";
 
 const shoot = { id: "w", name: "Wedding", perHour: 3000, minHours: 4, maxHours: 8, photosPerHour: 25 };
 const addons = [{ id: "extra", name: "20 more edited photos", price: 600 }, { id: "album", name: "Album", price: 2800 }];
@@ -42,4 +42,35 @@ test("booking message", () => {
     bookingMessage("Kshan", list, { name: " Riya ", date: "2026-02-14", slot: "Morning" }),
     "Shoot enquiry for Kshan\nName: Riya\nPreferred date: 2026-02-14, morning\n- Wedding, 5 hours, with Album (about Rs 17800)\nGuide total: Rs 17800\nPlease confirm the price and whether the date is free.",
   );
+});
+
+const rules = { leadDays: 1, maxDays: 180, closedWeekdays: [0], blocked: ["2026-12-25"] };
+const now = new Date(2026, 11, 19);
+
+test("month grid starts on Monday and pads to full weeks", () => {
+  const g = monthGrid(2026, 11); // 1 Dec 2026 is a Tuesday
+  assert.equal(g.length % 7, 0);
+  assert.equal(g[0], null);
+  assert.equal(g[1].iso, "2026-12-01");
+  assert.equal(g.filter(Boolean).length, 31);
+});
+
+test("a day is free unless past, too far, closed or blocked", () => {
+  assert.equal(dayStatus("2026-12-19", rules, now), "past");
+  assert.equal(dayStatus("2026-12-20", rules, now), "closed"); // Sunday
+  assert.equal(dayStatus("2026-12-21", rules, now), "");
+  assert.equal(dayStatus("2026-12-25", rules, now), "booked");
+  assert.equal(dayStatus("2027-12-01", rules, now), "far");
+});
+
+test("advance rounds up and the UPI link carries the amount", () => {
+  assert.equal(advanceAmount(15001, 20), 3001);
+  const u = upiLink("studio@upi", "Kshan", 3000, "Advance for Riya");
+  assert.equal(u, "upi://pay?pa=studio%40upi&pn=Kshan&am=3000&cu=INR&tn=Advance%20for%20Riya");
+});
+
+test("message mentions the advance when there is one", () => {
+  const list = [{ id: "w", name: "Wedding", hours: 5, addons: [], addonNames: [], price: 17500 }];
+  const m = bookingMessage("Kshan", list, { name: "Riya", date: "2026-12-21", slot: "Morning", advance: 3500, paid: true });
+  assert.match(m, /Advance of Rs 3500 paid by UPI/);
 });
