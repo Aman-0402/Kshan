@@ -28,7 +28,7 @@ Separate HTML files, built by Vite (`build.rollupOptions.input` in `vite.config.
 
 | URL | Page | Holds |
 |---|---|---|
-| `/` | Home | Hero with a 3D camera (a soft glow without 3D), photo strip, what we shoot, counted numbers, shoot planner with a lens aperture, word band, steps, closing band |
+| `/` | Home | Hero with a 3D photo-print carousel round a lens (a soft glow without 3D), photo strip, what we shoot, counted numbers, shoot planner with a lens aperture, word band, steps, closing band |
 | `/packages/` | Main | A card per shoot type with hours and add-ons, plus the booking list with date and time of day that sends on WhatsApp |
 | `/about/` | About | Story, photo, FAQ |
 | `/gallery/` | Gallery | Photo grid with lightbox |
@@ -45,7 +45,7 @@ Home hands a plan to the shoots page with `packages/?add=id|hours|addon,addon` (
 | `src/App.tsx` | All five pages plus header, footer and phone bar. `page` decides which one renders. |
 | `src/extras.tsx` | `ShootForm` (hours, add-ons, live price), `ShootPlanner` (Home), `Aperture`, stats and marquee words |
 | `src/Loader.tsx`, `src/loader3d.ts` | The 4 second 3D intro: gimbal rings, iris that squeezes and snaps, flash, fly-through. Once per visit (sessionStorage `kshan-intro`), `?intro` forces it, skipped for reduced motion and no WebGL2. Has a Skip button |
-| `src/Hero3D.tsx`, `src/wants3d.ts` | The lazy 3D camera hero and the check for who gets it (760px and wider, WebGL2, no reduced motion) |
+| `src/Hero3D.tsx`, `src/wants3d.ts` | The lazy 3D hero (a ring of eight floating photo prints round a glowing lens) and the check for who gets it (760px and wider, WebGL2, no reduced motion) |
 | `src/flair.tsx` | Cursor glow, magnetic buttons, click burst, count-up numbers, word marquee |
 | `src/fx.tsx`, `src/fx.css`, `src/sections.tsx` | Reveal and tilt, smooth scroll, steps, FAQ, band, gallery |
 | `src/index.css` | Theme colours (ink, ember, gold), fonts, photo-frame tiles, aperture |
@@ -66,8 +66,11 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 
 - 2026-12-19: new 3D intro loader (about 4 seconds): a lens with tumbling gold, steel and ember rings, a 9-blade iris that squeezes shut then snaps open with a flash, and a camera fly-through that dissolves into the page. Built with plain three.js (Skiper UI is a Framer Motion and shadcn kit, so it was not added). Shows once per visit, has a Skip button, and is skipped for reduced motion or no WebGL2. Next: more 3D upgrades to the pages.
 
+- 2026-12-19: Home page, 3D step 1 (one page at a time; About, Shoots, Gallery and Contact come later). New hero in `src/Hero3D.tsx`: a ring of eight framed photo prints (s1 to s8 as textures) floats round a glowing gold lens, bobs, turns with the page scroll, leans to the pointer and lights up with a flash every four seconds, with drifting dust. Replaced the old box camera. Hero backdrop darkened in `App.tsx` so the prints stand out. Still 760px and wider with WebGL2 and no reduced motion; others keep the soft glow.
+
 ## Still to do
 
+- Home page: more 3D below the hero (what we shoot, planner), then About, Shoots, Gallery and Contact, one page per round.
 - Real studio name, phone number, address, prices and add-ons from the client (`src/site.ts`).
 - The owner's own photos in place of the stock ones (the stock set has few pictures of finished shoots).
 - Accessibility audit, speed budget and uptime monitoring have not been done.
