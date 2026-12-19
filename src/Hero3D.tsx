@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import {
-  ACESFilmicToneMapping, AdditiveBlending, AmbientLight, BoxGeometry, BufferAttribute, BufferGeometry, DirectionalLight, DoubleSide, Group,
+  ACESFilmicToneMapping, AdditiveBlending, AmbientLight, BoxGeometry, BufferAttribute, BufferGeometry, DirectionalLight, Group,
   Material, Mesh, MeshBasicMaterial, MeshStandardMaterial, PerspectiveCamera, PlaneGeometry, PMREMGenerator, PointLight, Points,
   PointsMaterial, SphereGeometry, SRGBColorSpace, Scene, TextureLoader, TorusGeometry, WebGLRenderer, type Texture,
 } from "three";
@@ -50,10 +50,14 @@ function build(onReady: () => void) {
     const g = new Group();
     // A white print border behind the photo, so each card looks like a Polaroid.
     const border = new Mesh(new BoxGeometry(CW + 0.18, CH + 0.18, 0.04), frameMat);
-    const mat = new MeshBasicMaterial({ color: 0x222222, side: DoubleSide });
+    const mat = new MeshBasicMaterial({ color: 0x222222 });
     const pic = new Mesh(new PlaneGeometry(CW, CH), mat);
     pic.position.z = 0.025;
-    g.add(border, pic);
+    // The same photo on the back, turned round so it is not mirrored: the far side of the ring is never blank.
+    const back = pic.clone();
+    back.position.z = -0.025;
+    back.rotation.y = Math.PI;
+    g.add(border, pic, back);
     const a = (i / NAMES.length) * Math.PI * 2;
     g.position.set(Math.sin(a) * RING, 0, Math.cos(a) * RING);
     g.rotation.y = a;
