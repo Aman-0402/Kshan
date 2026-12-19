@@ -155,6 +155,7 @@ export default function Hero3D() {
     const { world, tick, dispose } = build(() => {
       renderer.domElement.style.opacity = "1";
     });
+    world.position.y = 0.8; // the ring tips towards the viewer, so it is lifted to sit in the middle of the box
     scene.add(world);
 
     const camera = new PerspectiveCamera(32, 1, 0.1, 60);
@@ -165,7 +166,7 @@ export default function Hero3D() {
       renderer.setSize(width, height, false);
       camera.aspect = width / Math.max(height, 1);
       // The view angle is vertical, so any box at least as wide as tall fits as is; a narrow box pulls the camera back so the ring is never cropped.
-      camera.position.z = 12 * Math.max(1, 1.1 / camera.aspect);
+      camera.position.z = 12.8 * Math.max(1, 1.1 / camera.aspect);
       camera.updateProjectionMatrix();
     };
     size();
