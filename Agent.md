@@ -11,6 +11,7 @@ Read this first, then open only the files your task touches.
 5. This repository is public: no lead data, no secrets.
 6. Respect `prefers-reduced-motion`. Keep the page free of sideways scroll from 320px to 2560px.
 7. Content width is at most 1550px (`wrap` in `src/index.css`).
+8. **Frontend only.** No backend, no database, no outside service or account (storage, auth, payment gateway). If an idea needs one, build the frontend part, say so, and list it under "Still to do" as out of scope instead of building it.
 
 ## Goal
 
@@ -100,8 +101,8 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 ## Still to do
 
 - Open the whole site on a real phone and a real desktop GPU: smoothness of the 3D heroes and the intro has only been measured in software WebGL (about 30 fps). All five pages have 3D now.
-- Real booking needs (Feature 1 beyond this): a small backend for live availability and payment confirmation, e.g. Supabase or Firebase plus a gateway such as Razorpay; Aman must create those accounts and keys. Also the studio's own UPI id in `site.ts`.
-- Real client galleries: pick a file host for the locked files (Cloudflare R2, Supabase Storage, Firebase Storage or similar; Aman creates the account and the bucket with public read and CORS for the site) and set `VITE_GALLERY_BASE` in the deploy. A real login system (per-client accounts, revoking access, expiry) needs a backend such as Supabase Auth or Firebase Auth.
+- Out of scope (rule 8, frontend only; noted for the record): real booking needs (Feature 1 beyond this): a small backend for live availability and payment confirmation, e.g. Supabase or Firebase plus a gateway such as Razorpay; Aman must create those accounts and keys. Also the studio's own UPI id in `site.ts`.
+- Out of scope (rule 8): real client galleries with an outside file host: pick a file host for the locked files (Cloudflare R2, Supabase Storage, Firebase Storage or similar; Aman creates the account and the bucket with public read and CORS for the site) and set `VITE_GALLERY_BASE` in the deploy. A real login system (per-client accounts, revoking access, expiry) needs a backend such as Supabase Auth or Firebase Auth.
 - Real studio name, phone number, address, prices and add-ons from the client (`src/site.ts`).
 - The owner's own photos in place of the stock ones (the stock set has few pictures of finished shoots).
 - Accessibility audit, speed budget and uptime monitoring have not been done.
