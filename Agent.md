@@ -11,6 +11,7 @@ Read this first, then open only the files your task touches.
 5. This repository is public: no lead data, no secrets.
 6. Respect `prefers-reduced-motion`. Keep the page free of sideways scroll from 320px to 2560px.
 7. Content width is at most 1550px (`wrap` in `src/index.css`).
+5b. **Client galleries stay a demo (Aman's decision, 2026-12-19).** Never commit real client photos, locked or not; only `public/client/demo` (stock photos) is allowed. Real clients get their photos another way.
 8. **Frontend only.** No backend, no database, no outside service or account (storage, auth, payment gateway). If an idea needs one, build the frontend part, say so, and list it under "Still to do" as out of scope instead of building it.
 
 ## Goal
