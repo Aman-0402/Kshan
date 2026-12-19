@@ -69,3 +69,11 @@ section[id] { scroll-margin-top: 4.5rem; }
 @media (max-width: 47.99rem) {
   header nav[aria-label="Pages (phone)"] { mask-image: linear-gradient(90deg, #000 90%, transparent); scrollbar-width: none; }
 }
+
+/* 3D intro (src/Loader.tsx). */
+html.intro { overflow: hidden; }
+.intro-vignette { background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.75) 100%); }
+.intro-letter { opacity: 0; transform: translateY(0.6em); animation: intro-letter 0.7s cubic-bezier(0.23, 1, 0.32, 1) forwards; }
+.intro-tag { opacity: 0; animation: intro-fade 0.8s ease-out 1.4s forwards; }
+@keyframes intro-letter { to { opacity: 1; transform: none; } }
+@keyframes intro-fade { to { opacity: 1; } }

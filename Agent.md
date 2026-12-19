@@ -44,6 +44,7 @@ Home hands a plan to the shoots page with `packages/?add=id|hours|addon,addon` (
 | `src/logic.js` | Quote, booking list, WhatsApp message, address parsing. Tested in `test/`. |
 | `src/App.tsx` | All five pages plus header, footer and phone bar. `page` decides which one renders. |
 | `src/extras.tsx` | `ShootForm` (hours, add-ons, live price), `ShootPlanner` (Home), `Aperture`, stats and marquee words |
+| `src/Loader.tsx`, `src/loader3d.ts` | The 4 second 3D intro: gimbal rings, iris that squeezes and snaps, flash, fly-through. Once per visit (sessionStorage `kshan-intro`), `?intro` forces it, skipped for reduced motion and no WebGL2. Has a Skip button |
 | `src/Hero3D.tsx`, `src/wants3d.ts` | The lazy 3D camera hero and the check for who gets it (760px and wider, WebGL2, no reduced motion) |
 | `src/flair.tsx` | Cursor glow, magnetic buttons, click burst, count-up numbers, word marquee |
 | `src/fx.tsx`, `src/fx.css`, `src/sections.tsx` | Reveal and tilt, smooth scroll, steps, FAQ, band, gallery |
@@ -62,6 +63,10 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 - Built from the Chhapai demo's structure: five pages, shoot planner, booking list to WhatsApp, 3D camera hero, flair effects, CC0 photos.
 
 - Design polish from the design-taste checklist: balanced headings, no scale-from-zero animations, no repeating stripe gradients, a quicker ease-out on scroll reveals, pressed and invalid-field states, and the counted numbers redone as a left-aligned strip in the text colour (they were accent-coloured and unreadable on pale pages for the yellow and lime themes). Swapped the heading font from Fraunces to Outfit, the page from cream to a cool neutral, and the brass gold to an orange tone.
+
+- 2026-12-19: new 3D intro loader (about 4 seconds): a lens with tumbling gold, steel and ember rings, a 9-blade iris that squeezes shut then snaps open with a flash, and a camera fly-through that dissolves into the page. Built with three.js in the Skiper UI style (no extra package). Shows once per visit, has a Skip button, and is skipped for reduced motion or no WebGL2. Next: more 3D upgrades to the pages.
+
+- 2026-12-19: 3D loading intro (about 4 seconds). `src/Loader.tsx` (overlay, KSHAN letters, progress bar, Skip button, shows once per session, `?intro` replays it) and `src/loader3d.ts` (three.js, lazy loaded: gold gimbal rings tumble around a 9-blade iris, the iris squeezes shut, snaps open with a flash, camera flies through the lens). Skipped for reduced motion and no WebGL2. Skiper UI not used: it is a Framer Motion and shadcn kit, and this loader is plain three.js, which keeps the bundle small.
 
 ## Still to do
 
