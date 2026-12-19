@@ -196,3 +196,14 @@ p, li { text-wrap: pretty; }
 .fx .about3d .faq details[data-reveal].in { transform: none; }
 .about3d .faq details { box-shadow: 0 1.25rem 1.75rem -1.5rem rgb(0 0 0 / 0.5); transition: box-shadow 0.3s ease; }
 .about3d .faq details[open] { box-shadow: 0 1.75rem 2.25rem -1.25rem rgb(0 0 0 / 0.55); }
+
+/* Shoots in 3D (main.packages3d): cards tip forward into place and their photo frame lifts on hover; each booking line flips in. */
+.packages3d .cards3d { perspective: 1500px; }
+.fx .packages3d .cards3d > article[data-reveal] { transform: rotateX(-26deg) translateY(2.5rem); transform-origin: 50% 0; transition-duration: 0.8s; }
+.fx .packages3d .cards3d > article[data-reveal].in { transform: none; }
+.packages3d .cards3d > article { box-shadow: 0 1.5rem 2rem -1.75rem rgb(0 0 0 / 0.5); transform-style: preserve-3d; }
+.packages3d .cards3d > article .frame { transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.6s ease; }
+.packages3d .cards3d > article:hover .frame { transform: translateZ(28px) scale(1.03); box-shadow: 0 1.25rem 1.75rem -0.75rem rgb(0 0 0 / 0.45); }
+.packages3d #booking form { perspective: 1200px; box-shadow: 0 2rem 2.5rem -2rem rgb(0 0 0 / 0.5); }
+.packages3d #booking li { animation: line-in 0.6s cubic-bezier(0.23, 1, 0.32, 1) backwards; transform-origin: 50% 0; }
+@keyframes line-in { from { transform: perspective(700px) rotateX(-80deg); opacity: 0; } }

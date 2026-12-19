@@ -29,7 +29,7 @@ Separate HTML files, built by Vite (`build.rollupOptions.input` in `vite.config.
 | URL | Page | Holds |
 |---|---|---|
 | `/` | Home | Hero with a 3D photo-print carousel round a lens (a soft glow without 3D), photo strip, what we shoot, counted numbers, shoot planner with a lens aperture, word band, steps, closing band |
-| `/packages/` | Main | A card per shoot type with hours and add-ons, plus the booking list with date and time of day that sends on WhatsApp |
+| `/packages/` | Main | 3D drum hero, a card per shoot type with hours and add-ons, plus the booking list with date and time of day that sends on WhatsApp |
 | `/about/` | About | 3D film-strip hero, story with a fanned photo stack, FAQ |
 | `/gallery/` | Gallery | Photo grid with lightbox |
 | `/contact/` | Contact | Hours, address, map link, WhatsApp |
@@ -48,6 +48,7 @@ Home hands a plan to the shoots page with `packages/?add=id|hours|addon,addon` (
 | `src/Hero3D.tsx`, `src/wants3d.ts` | The lazy 3D hero (a ring of eight floating photo prints round a glowing lens) and the check for who gets it (760px and wider, WebGL2, no reduced motion) |
 | `src/Aperture3D.tsx` | Lazy 3D lens iris for the Home planner: twelve slim blades swing open with the hours slider (flat SVG `ApertureFlat` in `extras.tsx` without WebGL2). Slim curved blades of its own (`slimBlade`) |
 | `src/About3D.tsx` | Lazy 3D hero for About: twelve film frames wind up a glowing rod between two gold rings, turning with the scroll and leaning to the pointer. Same gate as the Home hero (`wants3D`) |
+| `src/Drum3D.tsx` | Lazy 3D hero for Shoots: a six-sided gold-framed drum with a face per kind of shoot (its colours, name and guide price painted on canvas from `site.ts`), turning with the scroll and leaning to the pointer. Same gate as the Home hero (`wants3D`) |
 | `src/flair.tsx` | Cursor glow, magnetic buttons, click burst, count-up numbers, word marquee |
 | `src/fx.tsx`, `src/fx.css`, `src/sections.tsx` | Reveal and tilt, smooth scroll, steps, FAQ, band, gallery |
 | `src/index.css` | Theme colours (ink, ember, gold), fonts, photo-frame tiles, aperture |
@@ -78,9 +79,11 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 
 - 2026-12-19: About page, live test (no code change needed). Measured in a real browser with a temporary probe (removed): scroll turn works (150px of scroll turns the spiral 0.585 rad, exactly 0.004 per px, and it eases back at the top); mouse lean works (spiral yaw -0.23 with the pointer far left, +0.22 far right); the photo stack fans out on hover on all three cards and returns on leave; the questions reveal on scroll and open on click. Reduced motion: no canvas, all content visible. Phones: plain hero, no sideways scroll. Not checked by eye in motion: the smoothness of the animations.
 
+- 2026-12-19: Shoots page in 3D (Shoots only; Gallery and Contact still to do). New hero `src/Drum3D.tsx`: a hexagonal drum, one face per shoot type, painted from `PLACE.shoots` so it follows any change in `site.ts`; gold posts and caps; dust. CSS 3D in `fx.css` under `main.packages3d`: the shoot cards tip forward into place on scroll, the card photo frame lifts toward you on hover, and each line added to the booking flips in. Hero is inline in `App.tsx` (the shared `Head` is unchanged for Gallery and Contact). Tested in a browser: scroll turn (150px gives 0.600 rad, exact), mouse lean (-0.24 to +0.24), cards reveal (6 of 6), frame lift on hover, adding two shoots gives Booking (2) and a total of Rs 15,200, removing one leaves one line; no sideways scroll at 1440, 900 and 390px; no console errors. Not judged by eye in motion: smoothness. Phones and reduced motion keep the plain photo hero.
+
 ## Still to do
 
-- 3D for Shoots, Gallery and Contact, one page per round (Home and About are done).
+- 3D for Gallery and Contact, one page per round (Home, About and Shoots are done).
 - Real studio name, phone number, address, prices and add-ons from the client (`src/site.ts`).
 - The owner's own photos in place of the stock ones (the stock set has few pictures of finished shoots).
 - Accessibility audit, speed budget and uptime monitoring have not been done.

@@ -11,6 +11,7 @@ import { wants3D } from "./wants3d";
 
 const Hero3D = lazy(() => import("./Hero3D"));
 const About3D = lazy(() => import("./About3D"));
+const Drum3D = lazy(() => import("./Drum3D"));
 
 const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PLACE.mapQuery)}`;
 const hello = whatsappUrl(PLACE.phone, `Hello ${PLACE.name}, I have a question about a photo shoot.`);
@@ -40,7 +41,7 @@ function Card({ shoot, onAdd }: { shoot: Shoot; onAdd: (item: Item) => void }) {
 export default function App() {
   useFx();
   useFlair();
-  const [show3D] = useState(() => (page === "home" || page === "about") && wants3D());
+  const [show3D] = useState(() => (page === "home" || page === "about" || page === "main") && wants3D());
   const [list, setList] = useState<Item[]>(startList);
   const count = list.length;
 
@@ -77,7 +78,7 @@ export default function App() {
         </nav>
       </header>
 
-      <main className={page === "home" ? "home3d" : page === "about" ? "about3d" : undefined}>
+      <main className={page === "home" ? "home3d" : page === "about" ? "about3d" : page === "main" ? "packages3d" : undefined}>
         {page === "home" && (
           <>
             <section className={`hero-photo flex min-h-[70svh] items-center bg-ink py-14 text-white ${show3D ? "max-lg:pb-[24rem]" : ""} [--shade:radial-gradient(ellipse_at_72%_50%,color-mix(in_oklab,var(--color-ink)_55%,transparent),var(--color-ink)_75%),linear-gradient(90deg,var(--color-ink)_20%,color-mix(in_oklab,var(--color-ink)_65%,transparent)_70%,color-mix(in_oklab,var(--color-ink)_40%,transparent))]`}>
@@ -121,9 +122,16 @@ export default function App() {
 
         {page === "main" && (
           <>
-            <Head title="What we shoot" text="Set it up, see the guide price and add it to your booking." image="s2" />
+            <section className={`hero-photo flex min-h-[44svh] items-center bg-ink py-12 text-white ${show3D ? "max-lg:pb-[28rem] lg:min-h-[34rem]" : ""} [--shade:radial-gradient(ellipse_at_75%_50%,color-mix(in_oklab,var(--color-ink)_55%,transparent),var(--color-ink)_75%),linear-gradient(90deg,var(--color-ink)_20%,color-mix(in_oklab,var(--color-ink)_65%,transparent)_70%,color-mix(in_oklab,var(--color-ink)_40%,transparent))]`}>
+              <img src={photo("s2")} alt="" fetchPriority="high" />
+              {show3D && <Suspense fallback={null}><Drum3D /></Suspense>}
+              <div className="wrap relative">
+                <h1 className="font-display text-5xl font-bold leading-tight md:text-7xl"><Words text="What we shoot" /></h1>
+                <p className="mt-3 max-w-xl text-lg text-white/85">Set it up, see the guide price and add it to your booking.</p>
+              </div>
+            </section>
             <section className="wrap py-12">
-              <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+              <div className="cards3d grid gap-5 md:grid-cols-2 xl:grid-cols-3">
                 {PLACE.shoots.map((s) => <Card key={s.id} shoot={s} onAdd={(item) => setList((l) => addShoot(l, item) as Item[])} />)}
               </div>
             </section>
