@@ -124,6 +124,8 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 
 - 2026-12-19: Before-and-after sliders at the bottom of the Gallery page (frontend only). The repo has no real unedited/edited pairs, so two clearly labelled placeholders use stock photos with the "before" side flattened by a CSS filter (not a real raw shot; the page and the caption say Sample). To use the studio's own work: put the straight-from-camera and the edited image of the same frame in `public/photos/ba/` as .webp, then add `{ before: "ba/name-before", after: "ba/name-after", caption, alt }` to `src/ba-pairs.ts` and remove the samples; only share shots the client agreed to. Checked at 1440, 390, 320: mouse drag moves the divider (50% to about 20%), arrow keys step it, both sliders reveal, no sideways scroll.
 - 2026-12-20: Polish: titles wrap with single spacing; removed the glow that followed the cursor; outline words in the moving band are clean now (no stray lines inside letters).
+- 2026-12-20: `PLACE.phone` in `src/site.ts` is now the owner's own number (their decision), so WhatsApp messages
+  and the Call buttons reach them while this is a demo. Put the client's number there for a real business.
 
 ## Still to do
 

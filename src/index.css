@@ -77,3 +77,11 @@ html.intro { overflow: hidden; }
 .intro-tag { opacity: 0; animation: intro-fade 0.8s ease-out 1.4s forwards; }
 @keyframes intro-letter { to { opacity: 1; transform: none; } }
 @keyframes intro-fade { to { opacity: 1; } }
+
+/* Bottom bar on phones: Call is an icon (screen readers still hear "Call") and the main action takes the room
+   left. On the narrowest phones WhatsApp is an icon too. */
+nav[aria-label="Quick actions"] > .btn { flex: 1 1 0; min-width: 0; padding-inline: 0.75rem; white-space: nowrap; }
+nav[aria-label="Quick actions"] > a[href^="tel:"] { flex: 0 0 3.25rem; gap: 0; font-size: 0; }
+@media (max-width: 22.49rem) {
+  nav[aria-label="Quick actions"] > a[href*="wa.me"] { flex: 0 0 3.25rem; gap: 0; font-size: 0; }
+}
