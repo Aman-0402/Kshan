@@ -127,12 +127,15 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 - 2026-12-20: `PLACE.phone` in `src/site.ts` is now the owner's own number (their decision), so WhatsApp messages
   and the Call buttons reach them while this is a demo. Put the client's number there for a real business.
 
+- 2026-12-20: Reviews wall hidden while it holds only placeholders (owner's request). It shows again when a real
+  review, without `sample: true`, is added to `src/reviews.ts`.
+
 ## Still to do
 
 - Open the whole site on a real phone and a real desktop GPU: smoothness of the 3D heroes and the intro has only been measured in software WebGL (about 30 fps). All five pages have 3D now.
 - Out of scope (rule 8, frontend only; noted for the record): real booking needs (Feature 1 beyond this): a small backend for live availability and payment confirmation, e.g. Supabase or Firebase plus a gateway such as Razorpay; Aman must create those accounts and keys. Also the studio's own UPI id in `site.ts`.
 - Out of scope (rule 8): real client galleries with an outside file host: pick a file host for the locked files (Cloudflare R2, Supabase Storage, Firebase Storage or similar; Aman creates the account and the bucket with public read and CORS for the site) and set `VITE_GALLERY_BASE` in the deploy. A real login system (per-client accounts, revoking access, expiry) needs a backend such as Supabase Auth or Firebase Auth.
-- Real reviews for `src/reviews.ts` from the studio (the wall shows placeholders until then).
+- Real reviews for `src/reviews.ts` from the studio (the wall stays hidden until then).
 - Real before-and-after pairs from the studio for `src/ba-pairs.ts` (the sliders show placeholders until then).
 - Real studio name, phone number, address, prices and add-ons from the client (`src/site.ts`).
 - The owner's own photos in place of the stock ones (stock shows people who are not clients; full-size portrait and family pictures would also look sharper in the viewer).

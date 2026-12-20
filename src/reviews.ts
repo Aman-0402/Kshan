@@ -6,7 +6,7 @@
 // - name:   as the client agreed to show it (a first name and an initial is fine).
 // - shoot:  the kind of shoot, e.g. "Wedding".
 // - rating: 1 to 5, only if the client really gave one.
-// Remove `sample: true` from a real review. With no sample entries left, the "Sample" notes disappear by themselves.
+// Entries with `sample: true` are never shown (owner, 2026-12-20). The section appears once a real review is added without it.
 export type Review = { name: string; shoot: string; text: string; rating: 1 | 2 | 3 | 4 | 5; sample?: boolean };
 
 export const REVIEWS: Review[] = [
