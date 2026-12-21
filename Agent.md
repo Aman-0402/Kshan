@@ -73,6 +73,7 @@ If a deploy fails with "Fetching artifact metadata failed", re-run it: `gh run r
 
 ## Progress
 
+- 2026-12-21: Phone header. The row of page links that slid off the screen is gone. Below 768px one menu button opens a panel with every page, the opening hours, Call and WhatsApp (`src/PhoneMenu.tsx`, `src/menu.css`; page names, icons and hints are listed in `PhoneMenu.tsx`).
 - 2026-12-20: Home hero: the photo ring no longer covers the headline on 1024 to 1535px screens.
 
 - 2026-12-19: About hero: film frames now show the picture and sprocket holes on the back too.

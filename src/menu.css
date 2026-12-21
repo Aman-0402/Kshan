@@ -1,0 +1,22 @@
+/* Phone menu: one button in the header opens a panel with every page. */
+.pm-panel {
+  --pm-bg: var(--color-page); --pm-ink: var(--color-ink); --pm-card: white; --pm-line: var(--color-line);
+  --pm-accent: var(--color-ember); --pm-on-accent: white;
+  display: none; position: absolute; inset: 100% 0 auto; height: calc(100dvh - 100%); overflow-y: auto; overscroll-behavior: contain;
+  grid-template-columns: 1fr 1fr; gap: 0.75rem; align-content: start; padding: 1rem 1.25rem 2rem; background: var(--pm-bg); color: var(--pm-ink); text-align: left;
+}
+.pm-panel[data-open] { display: grid; }
+.pm-btn { display: grid; flex: none; place-items: center; width: 2.75rem; height: 2.75rem; border: 1.5px solid currentColor; border-radius: 0.75rem; cursor: pointer; }
+.pm-btn[aria-expanded="true"] { border-color: var(--color-ember); background: var(--color-ember); color: white; }
+.pm-panel > a { display: grid; align-content: start; justify-items: start; gap: 0.35rem; min-height: 7rem; padding: 1rem; border: 1px solid var(--pm-line); border-radius: 1rem; background: var(--pm-card); font-size: 1.05rem; font-weight: 800; animation: pm-in 0.3s ease both; }
+.pm-panel > a:last-of-type:nth-of-type(odd) { grid-column: 1 / -1; min-height: 0; }
+.pm-panel > a[aria-current] { border-color: var(--pm-accent); background: var(--pm-accent); color: var(--pm-on-accent); }
+.pm-panel small { font-size: 0.8rem; font-weight: 500; line-height: 1.35; opacity: 0.85; }
+.pm-panel > a[aria-current] small { opacity: 1; }
+.pm-foot { display: grid; grid-column: 1 / -1; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 0.5rem; }
+.pm-foot p { grid-column: 1 / -1; font-size: 0.9rem; }
+.pm-foot a { display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3rem; border: 1.5px solid var(--pm-line); border-radius: 0.75rem; font-weight: 700; }
+html.nav-open { overflow: hidden; }
+@keyframes pm-in { from { opacity: 0; translate: 0 0.6rem; } }
+@media (min-width: 768px) { .pm-btn, .pm-panel[data-open] { display: none; } }
+@media (prefers-reduced-motion: reduce) { .pm-panel > a { animation: none; } }
