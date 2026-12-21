@@ -41,6 +41,8 @@ export function startLoader(host: HTMLElement, onFrame: (progress: number, flash
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.setClearColor(0x000000, 0);
   host.appendChild(renderer.domElement);
+  // Without this the canvas shows at its buffer size: far too big on Retina and other high-density screens.
+  renderer.domElement.style.width = renderer.domElement.style.height = "100%";
 
   const scene = new Scene();
   const pmrem = new PMREMGenerator(renderer);

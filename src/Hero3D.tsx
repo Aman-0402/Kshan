@@ -138,6 +138,8 @@ export default function Hero3D() {
     renderer.outputColorSpace = SRGBColorSpace;
     renderer.toneMapping = ACESFilmicToneMapping;
     host.appendChild(renderer.domElement);
+    // Without this the canvas shows at its buffer size: far too big on Retina and other high-density screens.
+    renderer.domElement.style.width = renderer.domElement.style.height = "100%";
     renderer.domElement.style.opacity = "0";
     renderer.domElement.style.transition = "opacity 0.9s ease-out";
 
