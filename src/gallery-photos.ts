@@ -5,7 +5,7 @@ const numbered = (prefix: string, count: number) => Array.from({ length: count }
 export const KINDS = ["All", "Weddings", "Portraits", "Family", "Product", "Events", "Newborn", "Studio"];
 
 const groups = [
-  set("Weddings", [...numbered("wedding", 4), "s3", "s4"]),
+  set("Weddings", [...numbered("wedding", 7), "s3", "s4"]),
   set("Portraits", numbered("portrait", 4)),
   set("Family", numbered("family", 3)),
   set("Product", numbered("product", 3)),

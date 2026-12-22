@@ -11,7 +11,7 @@ A frontend-only sample website for photo studios (weddings, portraits, family, p
 
 | Page | URL | What it holds |
 |---|---|---|
-| Home | `/` | Hero with a 3D scene, stats strip, the signature tool, marquee, steps, FAQ |
+| Home | `/` | Hero with a 3D scene, facts strip, photo bento, the signature tool, marquee, steps, FAQ |
 | Packages | `/packages/` | Main page: the full offer and the booking or order form |
 | About | `/about/` | Story and team |
 | Gallery | `/gallery/` | Photo grid |

@@ -8,8 +8,9 @@ import { photo, Pic, PhotoStrip, useFx, Words } from "./fx";
 import { Band, Faq, Gallery, Steps } from "./sections";
 import { href, page } from "./nav";
 import { PhoneMenu } from "./PhoneMenu";
-import { Marquee, Stats, useFlair } from "./flair";
-import { ShootForm, ShootPlanner, rupees, STATS, WORDS, type Item, type Shoot } from "./extras";
+import { Marquee, useFlair } from "./flair";
+import { Facts, Frames, Polaroids } from "./frames";
+import { ShootForm, ShootPlanner, rupees, WORDS, type Item, type Shoot } from "./extras";
 import { wants3D } from "./wants3d";
 import DatePicker from "./DatePicker";
 import ClientGallery from "./ClientGallery";
@@ -105,13 +106,15 @@ export default function App() {
               {show3D ? <Suspense fallback={null}><Hero3D /></Suspense> : <span className="glint" aria-hidden />}
               <div className="wrap relative">
                 <p className="font-bold uppercase tracking-[0.25em] text-gold">{PLACE.tagline}</p>
-                <h1 className="mt-4 max-w-4xl font-display text-5xl font-bold leading-tight md:text-7xl"><Words text="Keep the moment," /> <span className="text-gold"><Words text="not just the day." from={3} /></span></h1>
-                <p className="mt-5 max-w-lg text-lg text-white/80">Weddings, portraits, family and product shoots. Plan yours, see the price and book on WhatsApp.</p>
+                <h1 className="mt-4 max-w-4xl font-display text-6xl font-bold leading-[1.02] md:text-8xl"><Words text="Keep the moment," /> <span className="text-gold"><Words text="not just the day." from={3} /></span></h1>
+                <p className="mt-6 max-w-lg text-xl text-white/80">Weddings, portraits, family and product shoots. Plan yours, see the price and book on WhatsApp.</p>
                 <a className="btn mt-8 border-gold bg-gold text-ink" href="#plan">Plan a shoot</a>
+                {!show3D && <Polaroids />}
               </div>
             </section>
 
-            <div className="py-4"><PhotoStrip names={["wedding-2", "portrait-2", "family-2", "newborn-2", "events-3", "product-1", "wedding-3", "s3"]} /></div>
+            <Facts />
+            <div className="py-10"><PhotoStrip names={["wedding-5", "portrait-2", "family-2", "wedding-6", "newborn-2", "events-3", "product-1", "wedding-3"]} /></div>
 
             <section className="wrap py-14">
               <h2 className="title" data-reveal>What we shoot</h2>
@@ -130,7 +133,7 @@ export default function App() {
               </ul>
             </section>
 
-            <Stats items={STATS} />
+            <Frames />
             <div id="plan"><ShootPlanner /></div>
             <Marquee words={WORDS} />
 

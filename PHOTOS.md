@@ -35,3 +35,6 @@ Replace them with the owner's own photos.
 | wedding-2.webp | CC0 | https://www.rawpixel.com/image/5922055/free-indian-wedding-photo-public-domain-cc0 |
 | wedding-3.webp | CC0 | https://www.rawpixel.com/image/3285558/free-photo-image-arm-cc0-creative-commons |
 | wedding-4.webp | CC0 | https://wordpress.org/photos/photo/10165c1f41/ |
+| wedding-5.webp | CC0 | https://commons.wikimedia.org/wiki/File:Bride-323334_640.jpg |
+| wedding-6.webp | CC0 | https://commons.wikimedia.org/wiki/File:Celebration_-_Malay_wedding_-_Flickr_-_GeorgeTan%5E1.jpg |
+| wedding-7.webp | CC0 | https://commons.wikimedia.org/wiki/File:Bloemfontein_wedding_photographer.jpg |
